@@ -2,7 +2,7 @@
 
 **What this file is.** A study companion to our project. It explains *what* we built, *how* it works, and *why* we made each choice, including the problems and bugs we ran into along the way. It is written for students who know some programming and some machine learning, not for EEG experts.
 
-**What this file is not.** It is not a paper and it does not claim a new state of the art. The CHB-MIT results for both models are in section 13 (26 November 2026), the split-leakage demo is in section 13.5 (27 November 2026), channel reduction is in section 13.6 (28 November 2026), and int8 compression is in section 13.4 (28 November 2026). Pruning remains pending. The Siena external validation was completed on 29 November 2026 and is documented in the external validation section below. We would rather leave a gap than guess.
+**What this file is not.** It is not a paper and it does not claim a new state of the art. The CHB-MIT results for both models are in section 13 (26 November 2026), the split-leakage demo is in section 13.5 (27 November 2026), channel reduction is in section 13.6 (28 November 2026), int8 compression is in section 13.4 (28 November 2026), and pruning is in section 13.4 too (29 November 2026). The Siena external validation was completed on 29 November 2026 and is documented in the external validation section below. We would rather leave a gap than guess.
 
 **Related files.**
 - `decision.md` is the short, official log of every decision (numbered 3.1–3.28). This file explains those decisions at more length; when the two disagree, `decision.md` wins.
@@ -121,7 +121,7 @@ These two differ in data and model too, so we **cannot** blame the whole gap on 
 ### 3.5 Making models smaller
 
 - **Quantization.** Jacob et al. [2018] showed how to run networks with integer-only arithmetic. Google's post-training quantization guide lists full integer quantization as about "4x smaller, 3x+ speedup" and says it needs "a representative dataset to calibrate" [Google AI Edge]. This is our first compression step (done, section 13.4).
-- **Pruning.** Han, Mao & Dally [2016] combined pruning, quantization and coding to shrink networks a lot. We plan a simpler version: prune 50–80% of weights, then fine-tune.
+- **Pruning.** Han, Mao & Dally [2016] combined pruning, quantization and coding to shrink networks a lot. We use a simpler version: set 50–80% of the weights to zero, rising gradually as Zhu & Gupta [2017] suggest, and fine-tune (done, section 13.4).
 
 ### 3.6 Where our project fits
 
@@ -466,6 +466,7 @@ We listed these before we had results, so we could not be accused of explaining 
 12. **The leakage demo keeps recordings apart, not people.** *(After results.)* The Bonn files have no person ids, and each set comes from only five people, so even our "grouped" split shares people between training and test. Its scores are therefore still optimistic. The demo is also one seed on very clean, hand-picked clips, so its exact gaps are rough.
 13. **Only one choice of reduced channels.** *(After results.)* We tested one 4-channel and one 2-channel set, chosen in advance, not the best possible sets, and not the electrodes a real ear-worn device would use (those are not standard 10-20 positions). The CNN's augmentation also zeroes one of the two channels in 30% of training windows at 2 channels, a much bigger loss than with 18. A wearable would also record more noise from movement than a hospital cap.
 14. **int8 timing comes from a laptop.** *(After results.)* CPU times in section 13.4 were measured on a MacBook Air, not a microcontroller, so they only compare the formats with each other. The int8 scales were calibrated on 1,000 training windows with one seed. A few single windows shift a lot (up to 0.89 in probability), even though the average change is about 0.01. Per-recording scaling (5a) still runs outside the model, in float.
+15. **Pruning: one seed, and no control for the extra training.** *(After results.)* Each pruned model was fine-tuned for up to 15 more epochs, and we did not fine-tune the unpruned models for the same number of epochs. Some of the changes may come from the extra training and the new threshold, not from the zeros. Every layer was pruned to the same fraction, which is simple but probably not the best choice for EEGNet's smallest layers. The gzipped size stands in for a sparse format; a real device would need a runtime that stores and skips the zeros.
 
 ---
 
@@ -571,7 +572,7 @@ Seizures caught (window sensitivity, false alarms per hour):
 
 **The honest reading.** Results depend heavily on the patient. For chb01, 03, 05, 10, 18, 24 both models caught every seizure, or all but one. For chb06, 14 and 16 both missed every seizure under either rule: chb16's seizures last a median of 8 seconds (9 of 10 at most 12 s), too short for 4-second windows with a 2-of-3 alarm rule, and chb06's seizures (median 15 s) score no higher than normal EEG (window AUROC 0.46 for EEGNet, 0.64 for the CNN). chb08 and chb16 also give far too many false alarms. This spread is normal for models tested on people they have never seen, and it is why we show every patient instead of only an average.
 
-### 13.4 Compression: int8 (pruning pending)
+### 13.4 Compression: int8 and pruning
 
 We converted every saved leave-one-patient-out model from sections 13.1 and 13.6 (6 settings × 14 folds = 84 models) to **full int8** TensorFlow Lite without retraining (decision 3.28, `code/09_quantize_chbmit.py`). Weights, activations, input and output are all 8-bit integers, which is what a microcontroller runs. Each model's int8 scales were calibrated on 1,000 windows from its own training patients. The threshold was picked again on the same validation patients with the same rule, and the test patient was scored exactly as before. Run on 28 November 2026 on a MacBook Air, about 76 minutes for all 84. Numbers from `results/chbmit/<run>-int8/` and `results/chbmit/int8_timing.csv`.
 
@@ -605,10 +606,43 @@ We converted every saved leave-one-patient-out model from sections 13.1 and 13.6
 - **On the laptop, int8 EEGNet is slower than float** (0.58 vs 0.32 ms at 18 channels). A laptop processor has fast float hardware, and for a model this small the extra work of converting to and from int8 costs more than it saves. On a microcontroller without float hardware we would expect the opposite, but we have not measured that. Every setting needs under 1.1 ms per 4-second window, so speed is not a problem for any of them.
 - **Keras times include Python overhead**, so they compare the deployment formats, not the models.
 
+#### Pruning the 2-channel models
+
+We pruned the 28 saved 2-channel models (EEGNet and the CNN, 14 folds each) to 50%, 70% and 80% zero weights, which makes 84 fine-tunes (decision 3.29, `code/10_prune_chbmit.py`). Each one starts from the trained model. Over 5 epochs, it sets the smallest weights in every convolution and dense layer to zero, rising gradually to the target, and keeps them at zero while it fine-tunes at a learning rate of 0.0001 for up to 15 epochs in total. Only epochs at the full target can be kept. The threshold was picked again on the same validation patients, and the test patient was scored exactly as before. We then made each pruned model int8 with script 09. Run on 28–29 November 2026 on the MacBook Air, about 10.6 hours of fine-tuning in all. The laptop switched off once near the end. We restarted with `--skip-existing`, which redid the cut-off fold (chb20, CNN at 80%) from the start, so no result mixes two runs. The int8 step also stopped once, after 9 models, and was restarted the same way (about 1.5 hours in all). Numbers from `results/chbmit/<run>-prune<NN>/` and `<run>-prune<NN>-int8/`.
+
+**EEGNet, 2 channels** (seizures caught of 128; median window sensitivity; false alarms per hour; sizes are TensorFlow Lite, gzipped):
+
+| Pruned | Caught | Sensitivity, median | FA / h, median | FA / h, mean | Non-zero weights | float32, gzipped | int8: caught | int8, gzipped |
+|---|---|---|---|---|---|---|---|---|
+| 0% | 80 | 0.52 | 1.43 | 2.69 | 1,473 | 7.2 KB | 82 | 4.4 KB |
+| 50% | 70 | 0.49 | 1.24 | 2.69 | 817 | 5.2 KB | 70 | 3.9 KB |
+| 70% | 82 | 0.44 | 1.56 | 2.73 | 556 | 4.2 KB | 82 | 3.6 KB |
+| 80% | 75 | 0.37 | 1.24 | 2.41 | 422 | 3.7 KB | 73 | 3.4 KB |
+
+**CNN (`cnn-reg`), 2 channels:**
+
+| Pruned | Caught | Sensitivity, median | FA / h, median | FA / h, mean | Non-zero weights | float32, gzipped | int8: caught | int8, gzipped |
+|---|---|---|---|---|---|---|---|---|
+| 0% | 85 | 0.67 | 1.54 | 2.37 | 325,825 | 1,175 KB | 85 | 321 KB |
+| 50% | 83 | 0.53 | 1.01 | 2.53 | 164,321 | 706 KB | 83 | 221 KB |
+| 70% | 86 | 0.69 | 1.00 | 2.15 | 99,719 | 478 KB | 85 | 153 KB |
+| 80% | 84 | 0.64 | 1.64 | 2.27 | 67,419 | 356 KB | 84 | 114 KB |
+
+Batch-norm values and biases are never pruned, so the non-zero count is a little above (1 − target) × weights. Gzipped sizes are medians over the 14 folds.
+
+**What this says.**
+- **The CNN keeps its detection with 80% of its weights gone.** It catches 83 to 86 of 128 seizures at every level, against 85 unpruned, and per patient nothing moves by more than one seizure. The gzipped file shrinks from 1,175 to 356 KB, 3.3 times smaller. Pruned to 80% and then made int8, it still catches 84 and gzips to 114 KB: about 10 times smaller than the original gzipped float file, and 2.8 times smaller than int8 alone (321 KB).
+- **EEGNet's totals swing, and most of the swing is one patient.** chb15 goes from 17 caught to 3, 16 and 19 at 50, 70 and 80%. Its fold's validation patients (chb16, chb18, chb20) give a very low validation sensitivity (0.04–0.25), so its threshold jumps around: 0.96 unpruned, then 0.97, 0.67 and 0.45 at 50, 70 and 80%. This is the same threshold fragility as in section 13.2, not pruning as such. Without chb15, EEGNet catches 63 unpruned against 67, 66 and 56 pruned.
+- **At 80%, EEGNet does lose some detection.** Apart from chb15, it catches 7 fewer in total (chb23 7 → 1, chb01 7 → 4, chb10 7 → 5 and chb18 6 → 5, partly offset by chb20 4 → 8), and its median window sensitivity falls from 0.52 to 0.37. With only 1,473 weights, 80% leaves 422, and that is too few for some children. Up to 70%, seizures caught stay within the noise we expect from one seed (limitation 9), though median window sensitivity already drops to 0.44.
+- **Pruning saves much less on EEGNet.** Its gzipped file only goes from 7.2 to 3.7 KB, since most of the file describes the layers and not the weights (as with int8). For a model this small, int8 alone gets almost all of the benefit: gzipped int8 goes from 4.4 KB unpruned to 3.4 KB at 80%.
+- **int8 on top of pruning costs almost nothing more.** Every pruned model stays within 2 seizures after int8 (EEGNet at 80%: 75 → 73; CNN at 70%: 86 → 85), and median false alarms per hour stay the same or drop slightly. Zero weights stay exactly zero in int8, which is why the gzipped int8 files shrink too.
+- **No speed-up.** The zeros are still stored and multiplied in a normal (dense) TFLite model, so the plain file stays the same size (about 11 KB and 1,279 KB) and runs at the same speed. The saving only shows once the file is compressed, or with a runtime that skips zeros, which we did not test.
+- **False alarms do not rise.** Median false alarms per hour stay between 1.0 and 1.6 at every level, close to the unpruned 1.4–1.5.
+
 | Still pending | Split | Result |
 |---|---|---|
-| Pruned models (50–80% of weights, fine-tuned) | LOPO | *pending* |
 | Timing on a real microcontroller | | *not planned* |
+| A sparse runtime that skips the zeros | | *not planned* |
 
 ### 13.5 Leakage demo: shuffled chunks against whole recordings
 
@@ -688,7 +722,7 @@ In order (decision 3.10):
 2. ~~**Leakage demo on UCI/Kaggle.**~~ Done on 27 November 2026 with the Bonn data cut as in the UCI table (section 13.5).
 3. ~~**Channel reduction.**~~ Done on 28 November 2026 (section 13.6). Two temporal channels keep almost all of the detection.
 4. **Siena outside test (completed).** Evaluated all 14 pretrained two-channel EEGNet models on adult EEG recordings without retraining or threshold adjustment.
-5. **Compression.** ~~int8 post-training quantization~~ done on 28 November 2026 (section 13.4): no loss in detection, CNN 3.7× smaller. Next: 50–80% pruning with fine-tuning.
+5. **Compression.** ~~int8 post-training quantization~~ done on 28 November 2026 (section 13.4): no loss in detection, CNN 3.7× smaller. ~~Pruning 50–80% with fine-tuning~~ done on 29 November 2026 (section 13.4): the 2-channel CNN keeps its detection at 80% pruned (84 of 128) and gzips to 356 KB; EEGNet loses some at 80%.
 6. **Research page** on the website, describing the scripts, splits and scoring for others.
 
 ---
@@ -757,6 +791,7 @@ Every reference below was checked online on 25 November 2026. Where we could onl
 
 22. Ayala-Britez, E. H., Frutos, L., Pinto-Roa, D. P., Abente, S., Molinas, A., Kim, N.-Y., et al. (2026). Real-time epileptic seizure detection from raw EEG using classical machine learning and time-domain feature. *Machine Learning and Knowledge Extraction*, 8(8), 231. https://doi.org/10.3390/make8080231
 23. Al-Marzouki, S. (2025). Advancing epileptic seizure recognition through bidirectional LSTM networks. *Frontiers in Computational Neuroscience*, 19. https://doi.org/10.3389/fncom.2025.1668358
+24. Zhu, M., & Gupta, S. (2017). To prune, or not to prune: Exploring the efficacy of pruning for model compression. arXiv:1710.01878. https://arxiv.org/abs/1710.01878
 
 
 ---

@@ -232,3 +232,5 @@ None right now.
 | 29 Nov 2026 | Added 3.37 (Results page in three parts: new children, small enough to wear, adults from another hospital). |
 | 29 Nov 2026 | 3.37: three Pexels photos added to Results (parts 1 and 3) and Conclusions. |
 | 29 Nov 2026 | Added 3.38 (Live demo page: the 2-channel int8 EEGNet runs in the browser on two hours of chb01). |
+| 29 Nov 2026 | 3.29 run finished (84 fine-tunes, then int8 of the 84 pruned models). The laptop switched off once and the int8 step stalled once; both were restarted with `--skip-existing`, which redid the cut-off fold from the start. Results in RESEARCH_NOTES 13.4. |
+| 29 Nov 2026 | 3.30, 3.32, 3.35: Research page pruning section filled (text, table, chart); Models page pruning row filled; Data & prep "compress" line says pruning is done. |
