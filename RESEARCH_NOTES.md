@@ -2,7 +2,7 @@
 
 **What this file is.** A study companion to our project. It explains *what* we built, *how* it works, and *why* we made each choice, including the problems and bugs we ran into along the way. It is written for students who know some programming and some machine learning, not for EEG experts.
 
-**What this file is not.** It is not a paper and it does not claim a new state of the art. The CHB-MIT results for both models are in section 13 (26 November 2026), the split-leakage demo is in section 13.5 (27 November 2026), channel reduction is in section 13.6 (28 November 2026), and int8 compression is in section 13.4 (28 November 2026). Pruning and the Siena test have not been run yet, and are marked *pending*. We would rather leave a gap than guess.
+**What this file is not.** It is not a paper and it does not claim a new state of the art. The CHB-MIT results for both models are in section 13 (26 November 2026), the split-leakage demo is in section 13.5 (27 November 2026), channel reduction is in section 13.6 (28 November 2026), and int8 compression is in section 13.4 (28 November 2026). Pruning remains pending. The Siena external validation was completed on 29 November 2026 and is documented in the external validation section below. We would rather leave a gap than guess.
 
 **Related files.**
 - `decision.md` is the short, official log of every decision (numbered 3.1–3.28). This file explains those decisions at more length; when the two disagree, `decision.md` wins.
@@ -68,7 +68,7 @@ Broken into parts:
 2. **Compression.** If we shrink EEGNet further (int8 quantization, then pruning), how much detection is kept?
 3. **Honest evaluation (Bonn/UCI demo, done, section 13.5).** How much does a careless "shuffled" split inflate the scores compared with a split that keeps recordings apart?
 4. **Wearable fit (done, section 13.6).** How much does detection drop with fewer channels (18 → 4 → 2)?
-5. **Outside test (Siena, planned).** Does a model trained on children still work on adults from another hospital?
+5. **Outside test (Siena, completed).** Does a model trained on children still work on adults from another hospital?
 
 We expect (but have not shown) that the tiny model loses some sensitivity, and that results vary a lot between patients. These are expectations, not findings.
 
@@ -83,7 +83,7 @@ This is a short, honest review of the sources we actually read and checked. It i
 | Dataset | Who | Size (from the source) | Our use |
 |---|---|---|---|
 | **CHB-MIT Scalp EEG** [Guttag 2010; Shoeb 2009] | Children and young people at Boston Children's Hospital | 23 cases from 22 subjects, 256 Hz, 198 seizures in the collection | Main dataset |
-| **Siena Scalp EEG** [Detti 2020; Detti et al. 2020] | Adults, ages 20–71 | 14 patients, 512 Hz, 47 seizures in about 128 hours | Outside test only (planned) |
+| **Siena Scalp EEG** [Detti 2020; Detti et al. 2020] | Adults, ages 20–71 | 14 patients, 512 Hz, 47 seizures in about 128 hours (46 seizures and about 140 hours evaluated) | Outside test only (completed) |
 | **TUH EEG Seizure Corpus** [Shah et al. 2018] | Hospital patients | Very large; SzCORE reports v2.0.0 as 675 subjects and 1,476 hours [Dan et al. 2024] | Not used (registration, mixed setups) |
 | **Bonn** [Andrzejak et al. 2001] | Five sets, A–E | "Five sets (denoted A–E) each containing 100 single-channel EEG segments of 23.6-sec duration" | Leakage demo, cut into UCI-style chunks (section 13.5) |
 
@@ -449,7 +449,7 @@ Not every change was a fix. Some plans changed as we learned more:
 
 We listed these before we had results, so we could not be accused of explaining them away afterwards. Notes added after the results are marked *(after results)*.
 
-1. **Children only.** CHB-MIT is a paediatric dataset from one hospital. Results may not hold for adults (the planned Siena test checks this).
+1. **Children only.** CHB-MIT is a paediatric dataset from one hospital. Results may not hold for adults. On adults from Siena, without retraining, seizures were caught about as often but false alarms were nearly three times higher.
 2. **Few seizures per patient.** Validation patients chb05 and chb23 have about 12 seizures between them, so validation sensitivity moves in big steps and the "best epoch" partly depends on luck. LOPO averages this out but does not remove it.
 3. **Saturated scores.** On synthetic data the CNN gave many windows a score of exactly 1.0, and then no threshold can separate them. If the chosen threshold shows as 1.000 on real data, we will search thresholds on the model's raw output before the sigmoid. *(After results: this happened in the first CNN run, threshold 0.9994. With per-recording scaling and regularisation the thresholds came down to about 0.35–0.6, so we did not need the change.)*
 4. **Batch-norm statistics.** The CNN learns its batch-norm averages from 1:4 balanced batches, but real data is 1:236. The validation threshold mostly corrects for this, but the scores are not true probabilities.
@@ -687,7 +687,7 @@ In order (decision 3.10):
 1. ~~**Finish CHB-MIT training.**~~ Done on 26 November 2026 (section 13). Open question: overlapping windows for short seizures (chb16, chb06).
 2. ~~**Leakage demo on UCI/Kaggle.**~~ Done on 27 November 2026 with the Bonn data cut as in the UCI table (section 13.5).
 3. ~~**Channel reduction.**~~ Done on 28 November 2026 (section 13.6). Two temporal channels keep almost all of the detection.
-4. **Siena outside test.** Run the CHB-MIT model, without retraining, on adult recordings (needs 512 → 128 Hz resampling and matching Siena's electrodes to CHB-MIT's bipolar pairs).
+4. **Siena outside test (completed).** Evaluated all 14 pretrained two-channel EEGNet models on adult EEG recordings without retraining or threshold adjustment.
 5. **Compression.** ~~int8 post-training quantization~~ done on 28 November 2026 (section 13.4): no loss in detection, CNN 3.7× smaller. Next: 50–80% pruning with fine-tuning.
 6. **Research page** on the website, describing the scripts, splits and scoring for others.
 
@@ -757,3 +757,113 @@ Every reference below was checked online on 25 November 2026. Where we could onl
 
 22. Ayala-Britez, E. H., Frutos, L., Pinto-Roa, D. P., Abente, S., Molinas, A., Kim, N.-Y., et al. (2026). Real-time epileptic seizure detection from raw EEG using classical machine learning and time-domain feature. *Machine Learning and Knowledge Extraction*, 8(8), 231. https://doi.org/10.3390/make8080231
 23. Al-Marzouki, S. (2025). Advancing epileptic seizure recognition through bidirectional LSTM networks. *Frontiers in Computational Neuroscience*, 19. https://doi.org/10.3389/fncom.2025.1668358
+
+
+---
+
+## Siena external validation — 29 November 2026
+
+### Research question
+
+Can lightweight EEGNet models trained on paediatric CHB-MIT
+recordings generalize to adult patients from an independent
+hospital without retraining?
+
+### Dataset and evaluation coverage
+
+- Dataset: Siena Scalp EEG Database, PhysioNet, version 1.0.0.
+- Patients: 14.
+- Available recordings: 41.
+- Evaluated recordings: 40.
+- Evaluated seizure events: 46.
+- Processed duration: 140.21 hours.
+- Total windows: 126,188.
+- Seizure windows: 713.
+- Non-seizure windows: 125,475.
+- Artifact-flagged windows retained: 2,702.
+
+### Methodology
+
+- Reconstructed T7-P7 and T8-P8 bipolar temporal channels.
+- Applied a fourth-order Butterworth band-pass filter (0.5–40 Hz).
+- Resampled signals from 512 Hz to 128 Hz.
+- Created non-overlapping four-second windows.
+- Assigned seizure labels using at least 50% seizure overlap.
+- Applied robust recording-level median and MAD normalization.
+- Evaluated all 14 pretrained temporal2 EEGNet models.
+- Preserved each model's original CHB-MIT validation threshold.
+- Reused the original two-out-of-three-window alarm rule.
+- No retraining or threshold optimization on Siena.
+
+### Results
+
+Both datasets scored the same way, with the same code (`seizure.scoring.score`). On CHB-MIT each of the 14 models is tested on its own held-out child. On Siena every model sees all 46 seizures, so each Siena number is the median over the 14 models.
+
+| 2-channel EEGNet | CHB-MIT | Siena |
+|---|---:|---:|
+| Seizures caught, all added up | 80 / 128 (62.5%) | 32 / 46 (69.6%) |
+| Share caught, median patient | 0.97 | 1.00 |
+| False alarms / h, all added up | 2.31 | 6.78 |
+| False alarms / h, median patient | 1.43 | 1.86 |
+| Window sensitivity, all added up | 0.46 | 0.42 |
+| Precision (alarm windows that were seizures) | 0.14 | 0.05 |
+
+Seizures are caught about as often as in the children. False alarms are nearly three times higher when all hours are added up (about 1.3 times higher for the median patient), and precision falls from about 1 in 7 to 1 in 20.
+
+Spread across models: 11 of the 14 catch 31–38 of the 46 seizures (67–83%). Three do worse: the chb14 and chb15 models catch 20 and 17, and the chb13 model only 3 (0.4 false alarms per hour).
+
+*Correction (review, 29 November 2026).* The first draft compared the median over CHB-MIT children (event sensitivity 0.97, 1.43 false alarms per hour) with the median over models of the pooled Siena result (0.70, 6.78). Those are different summaries, so the "27-point drop" in event sensitivity was not a real drop. The table above uses the same summary on both sides.
+
+### Timestamp robustness analysis
+
+| Metric | All recordings | Excluding two corrected recordings |
+|---|---:|---:|
+| Event sensitivity | 69.57% | 68.18% |
+| Window sensitivity | 41.58% | 41.44% |
+| F1 score | 0.0859 | 0.0872 |
+| False alarms/hour | 6.78 | 7.14 |
+
+The main findings remain similar when the two recordings
+requiring timestamp alignment are excluded.
+
+### Data quality and limitations
+
+- PN00-3.edf was excluded because its annotated seizure
+  interval extended beyond its documented recording duration.
+- Filename and timestamp formatting inconsistencies were
+  corrected and audited.
+- PN05-3.edf and PN14-3.edf required timestamp alignment
+  using EDF header start times.
+- Evaluation was restricted to the intersection of documented
+  annotation periods and available EEG recording periods.
+- Bipolar reconstruction assumes compatible electrode
+  references, which were not independently confirmed.
+- Zero-phase filtering and recording-level normalization
+  are offline operations and do not establish real-time
+  wearable performance.
+- The 14 models share overlapping CHB-MIT training populations
+  and are not independent experimental replications.
+- The evaluated EEG duration differs from the approximately
+  128 hours reported in the original dataset description.
+- Only the 2-channel EEGNet was tested, not the baseline CNN or the int8 models.
+- Results do not establish clinical readiness.
+
+### Conclusion
+
+The two-channel EEGNet models, trained only on children, still catch most seizures in adults from another hospital without retraining. They raise far more false alarms there, so they would need fewer false alarms before anyone could wear one. Results do not establish clinical readiness.
+
+### Who did what
+
+Run by Swejal Gabhane (preparation, annotation audit, evaluation, figures). Reviewed by Sejal Hukare, who corrected the CHB-MIT comparison and the website and notes text, and added decision 3.36 and the REPLICATE step.
+
+### Supporting files
+
+- `results/siena/siena_full_results.csv`
+- `results/siena/siena_patient_results.csv`
+- `results/siena/siena_patient_summary.csv`
+- `results/siena/cross_dataset_comparison.csv`
+- `results/siena/siena_sensitivity_results.csv`
+- `results/siena/timestamp_robustness_comparison.csv`
+- `assets/img/siena/`
+
+Dataset: https://physionet.org/content/siena-scalp-eeg/1.0.0/

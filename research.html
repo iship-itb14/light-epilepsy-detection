@@ -33,7 +33,7 @@
   <div class="wrap">
     <p class="kick">Research · The full study</p>
     <h1>What we found, and how far to trust it</h1>
-    <p class="lead">Four questions, each tested on children the model had never seen: can a tiny network find seizures, how much does a careless split flatter a result, can a wearable get by with two electrodes, and can the model shrink to fit one.</p>
+    <p class="lead">Five questions. Four are tested on children the model had never seen: can a tiny network find seizures, how much does a careless split flatter a result, can a wearable get by with two electrodes, and can the model shrink to fit one. The fifth takes the finished models to adults from another hospital.</p>
     <div class="lens">
       <p>Each section is written for anyone. The settings, files and exact numbers behind it sit in a panel beside it.</p>
       <label class="switch"><input type="checkbox" id="lens"><span class="track"></span><span>Show the working everywhere</span></label>
@@ -221,6 +221,71 @@
   </div>
 </section>
 
+
+<!-- ============ 04B SIENA OUTSIDE TEST ============ -->
+<section class="dp-sec" id="siena" aria-labelledby="siena-h">
+  <div class="wrap">
+    <p class="kick"><b>04B</b> Outside test · adults from another hospital</p>
+    <h2 id="siena-h">Adults in Italy: the seizures are still caught, but false alarms rise</h2>
+    <div class="story">
+      <p>Every model so far was trained and tested on children from one hospital in Boston. To check whether the models learned seizures or just that hospital, we took the 14 finished two-channel EEGNet models and ran them, unchanged, on the Siena Scalp EEG Database: adults, recorded in Italy on different equipment. Nothing was retrained, and each model kept the threshold it had picked on CHB-MIT.</p>
+      <p>The test covers 14 adults, 40 recordings, 46 seizures and about 140 hours of EEG, turned into the same two channels, T7-P7 and T8-P8.</p>
+      <p>Seizures were caught about as often as in the children. The typical model caught 32 of the 46, about 70%, against 80 of 128 (62.5%) on CHB-MIT. The price was false alarms: about 6.8 an hour across all the Siena recordings, against 2.3 on CHB-MIT, and only about one alarm window in 20 was really a seizure.</p>
+      <p>Three models do worse. The models from the chb14 and chb15 folds caught 20 and 17, and the chb13 model only 3, with almost no alarms. So the typical result is not true of every model.</p>
+      <p>So the models carry over to adults for catching seizures, but they would need far fewer false alarms before anyone could wear one.</p>
+    </div>
+    <aside class="hood">
+      <details class="work">
+        <summary><span class="ic">04B</span><span class="t">Siena Scalp EEG, no retraining<span>14 models · 14 adults · 46 seizures</span></span><span class="pm">+</span></summary>
+        <div class="in">
+          <dl>
+            <dt>models</dt><dd>the 14 two-channel EEGNet models from leave-one-patient-out</dd>
+            <dt>channels</dt><dd>T3-T5 and T4-T6 (old names for T7-P7 and T8-P8)</dd>
+            <dt>preparation</dt><dd>as CHB-MIT: 0.5–40 Hz, 512 → 128 Hz, 4 s windows, each recording scaled by its own median and spread</dd>
+            <dt>threshold</dt><dd>each model's own, picked on CHB-MIT validation children</dd>
+            <dt>alarm rule</dt><dd>2 of the last 3 windows, as on CHB-MIT</dd>
+            <dt>left out</dt><dd>PN00-3 (seizure end written after the recording ends)</dd>
+            <dt>times fixed</dt><dd>PN05-3 (10 s) and PN14-3 (3 h), from the EDF start times</dd>
+          </dl>
+          <table class="nums">
+            <thead><tr><th>2-channel EEGNet</th><th>CHB-MIT</th><th>Siena</th></tr></thead>
+            <tbody>
+              <tr><td>seizures caught, all added up</td><td>80 / 128</td><td>32 / 46</td></tr>
+              <tr><td>share caught, median patient</td><td>0.97</td><td>1.00</td></tr>
+              <tr><td>FA / h, all added up</td><td>2.31</td><td>6.78</td></tr>
+              <tr><td>FA / h, median patient</td><td>1.43</td><td>1.86</td></tr>
+              <tr><td>alarm windows that were seizures</td><td>14%</td><td>5%</td></tr>
+            </tbody>
+          </table>
+          <p class="moss small">Both columns are scored the same way. On Siena every model sees all 46 seizures, so each Siena number is the median over the 14 models. Leaving out the two recordings with fixed times changes little: 68% caught, 7.1 false alarms an hour.</p>
+          <p class="moss small">Run by Swejal Gabhane. Reviewed, with the CHB-MIT comparison corrected, by Sejal Hukare.</p>
+          <div class="file"><span>code/notebooks/Siena_External_Validation.ipynb</span><a class="gh" href="https://github.com/iship-itb14/light-epilepsy-detection/blob/main/code/notebooks/Siena_External_Validation.ipynb">View on GitHub ↗</a></div>
+          <div class="file"><span>results/siena/siena_full_results.csv</span><a class="gh" href="https://github.com/iship-itb14/light-epilepsy-detection/blob/main/results/siena/siena_full_results.csv">View on GitHub ↗</a></div>
+          <div class="file"><span>results/siena/siena_patient_results.csv</span><a class="gh" href="https://github.com/iship-itb14/light-epilepsy-detection/blob/main/results/siena/siena_patient_results.csv">View on GitHub ↗</a></div>
+          <div class="file"><span>Siena Scalp EEG on PhysioNet</span><a class="gh" href="https://physionet.org/content/siena-scalp-eeg/1.0.0/">PhysioNet ↗</a></div>
+        </div>
+      </details>
+    </aside>
+    <figure class="fig left">
+      <img src="assets/img/siena/siena_event_sensitivity_by_model.png" alt="Share of the 46 Siena seizures caught by each of the 14 models; all but three catch between 67 and 83%, the chb13 model catches 7%" style="width:100%;height:auto;" loading="lazy">
+      <figcaption class="cap"><span>Share of the 46 Siena seizures caught, one bar per model.</span></figcaption>
+    </figure>
+    <figure class="fig left">
+      <img src="assets/img/siena/siena_detection_tradeoff.png" alt="Seizures caught against false alarms per hour for each model on Siena" style="width:100%;height:auto;" loading="lazy">
+      <figcaption class="cap"><span>Models that catch more seizures also raise more false alarms.</span></figcaption>
+    </figure>
+    <figure class="fig left">
+      <img src="assets/img/siena/siena_patient_event_sensitivity.png" alt="Share of seizures caught for each Siena patient, median over the 14 models" style="width:100%;height:auto;" loading="lazy">
+      <figcaption class="cap"><span>Per Siena patient, median over the 14 models.</span></figcaption>
+    </figure>
+    <div class="story">
+      <h3>How far to trust it</h3>
+      <p>The 14 models share most of their training children, so they are not 14 separate experiments. Building the two channels assumes Siena's electrodes share one reference, which we did not check. The filter and the per-recording scaling look at the whole recording, as on CHB-MIT, so this is an offline test, not a wearable running live. Only EEGNet was tested, not the baseline CNN or the 8-bit models.</p>
+    </div>
+  </div>
+</section>
+
+
 <!-- ============ 05 PRUNING (PENDING) ============ -->
 <section class="dp-sec pending-res" id="pruning" aria-labelledby="r5-h">
   <div class="wrap">
@@ -257,7 +322,7 @@
       <p>We wrote our list of weak spots before the results came in, so we could not explain them away afterwards. These are the ones that matter most for reading this page.</p>
     </div>
     <ol class="limits">
-      <li><b>Children from one hospital.</b><span>All recordings come from one children's hospital in Boston. We have not yet tested adults or other equipment. A test on adult recordings from a hospital in Siena, Italy, without retraining, is planned next.</span></li>
+      <li><b>Trained on children from one hospital.</b><span>All training data come from one children's hospital in Boston. On adults from Siena, without retraining, the models caught seizures about as often but raised nearly three times as many false alarms per hour overall (section 04B). One outside dataset is still only one.</span></li>
       <li><b>One training run per setting.</b><span>Each result comes from a single random seed. Differences of a few seizures may be chance.</span></li>
       <li><b>Three children are never caught.</b><span>chb06, chb14 and chb16 have no seizures caught by any model, at any channel count.</span></li>
       <li><b>Scaling looks ahead.</b><span>Each recording is scaled using its whole hour, including the future. A wearable would need a running estimate.</span></li>
