@@ -37,7 +37,7 @@
 .plan .intro{grid-column:8/13;align-self:end;color:var(--moss);font-size:15px}
 .plan figure{grid-column:1/13;margin-top:var(--s8)}
 .plan-list{display:none}
-.bead{offset-path:path("M80 150 H720");animation:bead 6s linear infinite}
+.bead{offset-path:path("M80 150 H1020");animation:bead 6s linear infinite}
 @keyframes bead{from{offset-distance:0%}to{offset-distance:100%}}
 .pulse{animation:pulse 2.4s ease-out infinite;transform-origin:720px 150px}
 @keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}

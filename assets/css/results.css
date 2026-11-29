@@ -62,3 +62,26 @@ table.rt{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric
 }
 .rp .fig.chart{margin-top:var(--s5)}
 .rt .fa{font-size:13px;color:var(--moss)}
+
+/* three parts (decision 3.37) */
+.answers .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3);padding-top:var(--s4);padding-bottom:var(--s8)}
+.answers a{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s3);border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--bone);transition:border-color .2s}
+.answers a:hover{border-color:var(--bone)}
+.answers .q{font-family:var(--display);font-weight:300;font-size:24px;line-height:1.2}
+.answers .a{color:var(--moss);font-size:15px;margin-top:auto;padding-top:var(--s2)}
+.pn{font:500 11px var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--moss)}
+.part{background:rgba(231,227,214,.035);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.part .wrap{padding-top:var(--s10);padding-bottom:var(--s10)}
+.part .wrap>*{grid-column:1/-1}
+.part h2{font-family:var(--display);font-weight:300;font-size:clamp(40px,5vw,72px);line-height:1.04;letter-spacing:-.02em;margin-top:var(--s2);max-width:18ch}
+.part .pq{margin-top:var(--s3);color:var(--moss);max-width:60ch;font-size:17px}
+.doc h2 .no{display:block;font:500 11px var(--body);letter-spacing:.22em;color:var(--moss);margin-bottom:var(--s1)}
+.toc ol ol{margin:4px 0 6px var(--s2);font-size:.92em}
+@media (max-width:900px){.answers .wrap{grid-template-columns:1fr}}
+
+/* part photos */
+.part.has-photo .wrap>.pn,.part.has-photo .wrap>h2,.part.has-photo .wrap>.pq{grid-column:1/8}
+.part.has-photo .pph{grid-column:8/13;grid-row:1/4;align-self:center;margin:0}
+.pph img{display:block;width:100%;height:auto;border-radius:2px}
+.pph figcaption{margin-top:var(--s1);font-size:13px;color:var(--moss)}
+@media (max-width:900px){.part.has-photo .wrap>.pn,.part.has-photo .wrap>h2,.part.has-photo .wrap>.pq,.part.has-photo .pph{grid-column:1/-1}.part.has-photo .pph{grid-row:auto;margin-top:var(--s4)}}
