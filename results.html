@@ -31,24 +31,41 @@
   <header class="page-head">
     <div class="wrap">
       <h1>Results</h1>
-      <p class="lead">How well each model finds seizures in children it never saw, how small and fast it is, and what that trade-off looks like.</p>
+      <p class="lead">Three questions, answered in three parts: how well the models find seizures in children they never saw, whether they still work when shrunk to fit a wearable, and how they do on adults from another hospital.</p>
       <aside class="toc" aria-label="On this page">
         <p>On this page</p>
         <ol>
-          <li><a href="#detection">Detection performance</a></li>
-          <li><a href="#confusion">Confusion matrices</a></li>
-          <li><a href="#efficiency">Size and speed</a></li>
-          <li><a href="#tradeoff">Detection against size</a></li>
-          <li><a href="#errors">Where it went wrong</a></li>
+          <li><a href="#part1">1 · New children</a>
+            <ol><li><a href="#detection">Detection performance</a></li><li><a href="#confusion">Confusion matrices</a></li><li><a href="#errors">Where it went wrong</a></li></ol></li>
+          <li><a href="#part2">2 · Small enough to wear</a>
+            <ol><li><a href="#efficiency">Size and speed</a></li><li><a href="#tradeoff">Detection against size</a></li></ol></li>
+          <li><a href="#part3">3 · Adults from another hospital</a></li>
           <li><a href="#code">Code and outputs</a></li>
         </ol>
       </aside>
     </div>
   </header>
 
+  <section class="answers" aria-label="The three questions and their answers">
+    <div class="wrap">
+      <a href="#part1"><span class="pn">1 · New children</span><span class="q">Can a tiny network find seizures in children it never saw?</span><span class="a">Yes, mostly. 80 of 128 seizures, with 1,729 weights.</span></a>
+      <a href="#part2"><span class="pn">2 · Small enough to wear</span><span class="q">Does it still work with two sensors and squeezed storage?</span><span class="a">Yes. The whole detector fits in under 10 KB, with no seizures lost.</span></a>
+      <a href="#part3"><span class="pn">3 · Adults elsewhere</span><span class="q">Does it work on adults from another hospital?</span><span class="a">Partly. About 7 in 10 seizures caught, but about three times the false alarms.</span></a>
+    </div>
+  </section>
+
+  <section class="part has-photo" id="part1" aria-labelledby="part1-h">
+    <div class="wrap">
+      <p class="pn">Part 1 of 3</p>
+      <h2 id="part1-h">Finding seizures in children it never saw</h2>
+      <figure class="pph"><img src="assets/img/stock/boy-teddy.webp" width="1400" height="934" loading="lazy" alt="A young boy asleep in bed, hugging a teddy bear"><figcaption>Many seizures in children happen at night, when nobody is watching. Photo: Atlantic Ambience, Pexels.</figcaption></figure>
+      <p class="pq">Two networks, a lightweight EEGNet and a baseline CNN, each tested on all 14 children one at a time, with all 18 channels.</p>
+    </div>
+  </section>
+
   <section class="doc" id="detection" aria-labelledby="detection-h">
     <div class="wrap">
-      <h2 id="detection-h">Detection performance</h2>
+      <h2 id="detection-h"><span class="no">1.1</span>Detection performance</h2>
       <div class="body">
         <p>Both networks were tested on all 14 children one at a time, each time by a model that had never seen that child (leave-one-patient-out). The table compares the baseline network with the lightweight one on the full 18 channels. Per-child numbers are the median across the 14 children, so one unusual child cannot move them much.</p>
         <table class="rt">
@@ -81,7 +98,7 @@
 
   <section class="doc" id="confusion" aria-labelledby="confusion-h">
     <div class="wrap">
-      <h2 id="confusion-h">Confusion matrices</h2>
+      <h2 id="confusion-h"><span class="no">1.2</span>Confusion matrices</h2>
       <div class="body">
         <p>Each matrix counts every four-second window from the 14 test children, 435,067 in all, after the alarm rule (two of three windows in a row). Rows are what the hospital marked; columns are what the model said.</p>
         <div class="cms">
@@ -99,9 +116,37 @@
     </div>
   </section>
 
+  <section class="doc" id="errors" aria-labelledby="errors-h">
+    <div class="wrap">
+      <h2 id="errors-h"><span class="no">1.3</span>Where it went wrong</h2>
+      <div class="body">
+        <p>Most children did well: for six of the 14, both networks caught every seizure, or all but one. The failures are concentrated in a few children, and they are the same for both networks.</p>
+        <table class="rt">
+          <thead><tr><th>Child</th><th>Problem</th><th>EEGNet</th><th>CNN</th><th>Likely reason</th></tr></thead>
+          <tbody>
+            <tr><td>chb16</td><td>No seizures caught, many false alarms</td><td>0 / 10<br><span class="fa">16.8 false alarms / h</span></td><td>0 / 10<br><span class="fa">14.6 false alarms / h</span></td><td>Seizures last a median of 8 seconds, too short for 4-second windows and a two-of-three rule</td></tr>
+            <tr><td>chb06</td><td>No seizures caught</td><td>0 / 10</td><td>0 / 10</td><td>Seizures score no higher than normal EEG to these models</td></tr>
+            <tr><td>chb14</td><td>No seizures caught</td><td>0 / 8</td><td>0 / 8</td><td>Not yet known</td></tr>
+            <tr><td>chb08</td><td>All caught, but about 20 false alarms an hour</td><td>5 / 5<br><span class="fa">20.4 false alarms / h</span></td><td>5 / 5<br><span class="fa">20.6 false alarms / h</span></td><td>Alarm level set too loosely: a very quiet child was one of the three used to set it</td></tr>
+            <tr><td>chb13</td><td>Most seizures missed</td><td>2 / 12</td><td>4 / 12</td><td>Not yet known; seizures may start away from the channels the models rely on</td></tr>
+          </tbody>
+        </table>
+        <p>The alarm level is chosen on three other children in each round. When one of them is unusually noisy or unusually quiet, the level for the test child ends up too strict or too loose. A short calibration on each wearer, or more children to choose from, would help. The <a href="research.html#limits">Research page</a> lists every known limit of these results.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="part" id="part2" aria-labelledby="part2-h">
+    <div class="wrap">
+      <p class="pn">Part 2 of 3</p>
+      <h2 id="part2-h">Making it small enough to wear</h2>
+      <p class="pq">The same tests with fewer channels and smaller storage: 18 or 2 channels, 32-bit or 8-bit numbers, and pruning, which sets most weights to zero. At 70% zeros both networks still catch as many seizures (EEGNet 82, CNN 86 of 128).</p>
+    </div>
+  </section>
+
   <section class="doc" id="efficiency" aria-labelledby="efficiency-h">
     <div class="wrap">
-      <h2 id="efficiency-h">Size and speed</h2>
+      <h2 id="efficiency-h"><span class="no">2.1</span>Size and speed</h2>
       <div class="body">
         <p>Size decides whether a model fits on a small chip; speed decides whether it keeps up with the signal. We report both with all 18 channels and with 2 (one on each side, near the ears), before and after converting the weights to 8-bit numbers.</p>
         <table class="rt">
@@ -124,7 +169,7 @@
 
   <section class="doc" id="tradeoff" aria-labelledby="tradeoff-h">
     <div class="wrap">
-      <h2 id="tradeoff-h">Detection against size</h2>
+      <h2 id="tradeoff-h"><span class="no">2.2</span>Detection against size</h2>
       <div class="body">
         <p>All twelve versions we built: two networks, three channel counts, stored as float or as 8-bit. Across a 400-fold range in file size, seizures caught stay between 77 and 88 of 128.</p>
         <figure class="fig chart">
@@ -136,22 +181,32 @@
     </div>
   </section>
 
-  <section class="doc" id="errors" aria-labelledby="errors-h">
+  <section class="part has-photo" id="part3" aria-labelledby="part3-h">
     <div class="wrap">
-      <h2 id="errors-h">Where it went wrong</h2>
+      <p class="pn">Part 3 of 3</p>
+      <h2 id="part3-h">Trying it on adults from another hospital</h2>
+      <figure class="pph"><img src="assets/img/stock/doctor-patient.webp" width="1400" height="934" loading="lazy" alt="A doctor in a white coat talks with an adult patient in a clinic"><figcaption>Adults bring other seizure types, other hospitals and other equipment. Photo: RDNE Stock project, Pexels.</figcaption></figure>
+      <p class="pq">The 14 two-channel EEGNet models, unchanged, on 14 adults recorded in Italy on different equipment.</p>
+    </div>
+  </section>
+
+  <section class="doc" id="siena" aria-labelledby="siena-h">
+    <div class="wrap">
+      <h2 id="siena-h"><span class="no">3.1</span>Adults from another hospital</h2>
       <div class="body">
-        <p>Most children did well: for six of the 14, both networks caught every seizure, or all but one. The failures are concentrated in a few children, and they are the same for both networks.</p>
+        <p>Parts 1 and 2 use children from one hospital in Boston. As an outside test, the 14 two-channel EEGNet models were run, unchanged, on the Siena Scalp EEG Database: 14 adults recorded in Italy on different equipment, with 46 seizures in about 140 hours. Nothing was retrained, and each model kept the alarm level it had chosen on CHB-MIT. Both columns are scored the same way.</p>
         <table class="rt">
-          <thead><tr><th>Child</th><th>Problem</th><th>EEGNet</th><th>CNN</th><th>Likely reason</th></tr></thead>
+          <thead><tr><th>Two-channel EEGNet</th><th>Children (CHB-MIT)</th><th>Adults (Siena)</th></tr></thead>
           <tbody>
-            <tr><td>chb16</td><td>No seizures caught, many false alarms</td><td>0 / 10<br><span class="fa">16.8 false alarms / h</span></td><td>0 / 10<br><span class="fa">14.6 false alarms / h</span></td><td>Seizures last a median of 8 seconds, too short for 4-second windows and a two-of-three rule</td></tr>
-            <tr><td>chb06</td><td>No seizures caught</td><td>0 / 10</td><td>0 / 10</td><td>Seizures score no higher than normal EEG to these models</td></tr>
-            <tr><td>chb14</td><td>No seizures caught</td><td>0 / 8</td><td>0 / 8</td><td>Not yet known</td></tr>
-            <tr><td>chb08</td><td>All caught, but about 20 false alarms an hour</td><td>5 / 5<br><span class="fa">20.4 false alarms / h</span></td><td>5 / 5<br><span class="fa">20.6 false alarms / h</span></td><td>Alarm level set too loosely: a very quiet child was one of the three used to set it</td></tr>
-            <tr><td>chb13</td><td>Most seizures missed</td><td>2 / 12</td><td>4 / 12</td><td>Not yet known; seizures may start away from the channels the models rely on</td></tr>
+            <tr><td>Seizures caught, all patients</td><td>80 of 128 (63%)</td><td>32 of 46 (70%)</td></tr>
+            <tr><td>Seizures caught per patient, median</td><td>97%</td><td>100%</td></tr>
+            <tr><td>False alarms per hour, all hours</td><td><b>2.3</b></td><td>6.8</td></tr>
+            <tr><td>False alarms per hour, median patient</td><td><b>1.4</b></td><td>1.9</td></tr>
+            <tr><td>Alarm windows that were really seizures</td><td><b>14%</b></td><td>5%</td></tr>
           </tbody>
         </table>
-        <p>The alarm level is chosen on three other children in each round. When one of them is unusually noisy or unusually quiet, the level for the test child ends up too strict or too loose. A short calibration on each wearer, or more children to choose from, would help. The <a href="research.html#limits">Research page</a> lists every known limit of these results.</p>
+        <p class="note">On Siena every model sees all 46 seizures, so each Siena number is the median over the 14 models.</p>
+        <p><b>The result.</b> The small detector catches seizures in adults about as often as in children, but raises nearly three times as many false alarms overall. Three of the 14 models do much worse on adults, catching 3, 17 and 20 of the 46. The <a href="research.html#siena">Research page</a> has the details, figures and limits.</p>
       </div>
     </div>
   </section>
