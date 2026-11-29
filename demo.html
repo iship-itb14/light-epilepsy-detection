@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live demo | Listening for Seizures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/data-page.css">
+<link rel="stylesheet" href="assets/css/research.css">
+<link rel="stylesheet" href="assets/css/demo.css">
+</head>
+<body>
+
+<nav class="nav solid" id="nav" aria-label="Project sections">
+  <div class="wrap">
+    <a class="brand" href="index.html">Listening for Seizures</a>
+    <ul class="tabs">
+      <li><a href="index.html">Introduction</a></li>
+      <li><a href="data.html">Data &amp; prep</a></li>
+      <li><a href="models.html">Models</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="conclusions.html">Conclusions</a></li>
+      <li><a href="research.html">Research</a></li>
+      <li><a href="demo.html" aria-current="page">Live demo</a></li>
+      <li><a href="about.html">About us</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="dp rs demo">
+<header class="dp-head">
+  <div class="wrap">
+    <p class="kick">Live demo · Running on your device</p>
+    <h1>Listen along with the detector</h1>
+    <p class="lead">These are two real hours of EEG from one child in the Boston recordings, through two electrodes near the ears. In one hour the child has a seizure. In the other, nothing happens. Our smallest detector is running inside this page, on your own device, checking each four seconds as they go by. It was trained on ten other children and has never seen this one.</p>
+    <div class="lens">
+      <p>Every number the detector gives here is worked out in this page as you watch. Nothing is sent anywhere, and nothing is looked up from our results.</p>
+      <label class="switch"><input type="checkbox" id="lens"><span class="track"></span><span>Show the working everywhere</span></label>
+    </div>
+    <div class="facts">
+      <div><p class="num">9.7 KB</p><p>the whole detector, smaller than most photos on this site</p></div>
+      <div><p class="num">1,473</p><p>numbers it learned, each stored in 8 bits</p></div>
+      <div><p class="num">2 <span class="of">of 18</span></p><p>electrodes it listens to, one on each side of the head</p></div>
+      <div><p class="num">2 h</p><p>of one child's recordings: one with a seizure, one without</p></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 01 PLAYER ============ -->
+<section class="dp-sec" id="listen" aria-labelledby="d1-h">
+  <div class="wrap">
+    <p class="kick"><b>01</b> Press play</p>
+    <h2 id="d1-h">One hour, four seconds at a time</h2>
+    <div class="player" role="group" aria-label="EEG player with live seizure detector">
+      <div class="bar">
+        <span class="pick" role="group" aria-label="Choose a recording">
+          <button data-rec="0" aria-pressed="true">Hour with a seizure</button><button data-rec="1" aria-pressed="false">Quiet hour</button>
+        </span>
+        <span class="rec"><b>chb01</b> · <span id="rec-name">recording 03</span> · electrodes T7-P7 and T8-P8 · 128 samples a second</span>
+        <span id="clock">00:00 / 60:00</span>
+      </div>
+      <canvas id="trace" aria-label="The last 20 seconds of the two EEG channels"></canvas>
+      <div class="readout" aria-live="polite">
+        <div class="sc"><p class="lab">Seizure score for the last four seconds</p><p id="score">–</p></div>
+        <div class="gauge"><i id="meter"></i><i class="th" style="left:44.5%"><span>alarm level</span></i></div>
+        <p id="state">Listening</p>
+      </div>
+      <canvas id="hour" aria-label="The whole hour: one bar per four seconds, the seizure shaded, alarms marked above. Click to jump."></canvas>
+      <div class="ctrl">
+        <button id="play" aria-pressed="false">Play</button>
+        <button id="skip">Skip to 30 s before the seizure</button>
+        <span class="speeds" role="group" aria-label="Playback speed">
+          <button data-speed="1" aria-pressed="false">1×</button>
+          <button data-speed="10" aria-pressed="true">10×</button>
+          <button data-speed="60" aria-pressed="false">60×</button>
+        </span>
+        <span class="hint">Click the hour strip to jump. The detector catches up on anything you skip.</span>
+      </div>
+      <p id="msg"></p>
+    </div>
+    <p class="cap under"><span class="l"><span><b></b>EEG, scaled to this recording</span><span><b class="m"></b>Score below the alarm level</span><span><b class="e"></b>Score above it, or alarm</span></span><span id="cap-sz">Shaded: the seizure as marked by the hospital, 49:56 to 50:36.</span></p>
+    <div class="tally">
+      <div><p class="num" id="n-win">0</p><p>four-second windows checked so far</p></div>
+      <div><p class="num" id="n-alarm">0</p><p>alarms raised</p></div>
+      <div><p class="num" id="n-fa">0</p><p>of them false alarms</p></div>
+      <div><p class="num"><span id="n-ms">–</span> <span class="of">ms</span></p><p>to check one window on your device</p></div>
+      <div><p class="num small-num" id="n-same">–</p><p>windows where this page and the official TFLite engine give the exact same answer</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 HOW ============ -->
+<section class="dp-sec" id="how" aria-labelledby="d2-h">
+  <div class="wrap">
+    <p class="kick"><b>02</b> What you are watching</p>
+    <h2 id="d2-h">The same steps a wearable would take</h2>
+    <div class="story">
+      <p>Every four seconds the detector takes the newest stretch of signal from the two electrodes, 512 numbers from each, and turns it into one score between 0 and 1. A high score means the stretch looks like the seizures it learned from.</p>
+      <p>One high score is not enough to raise the alarm. The detector waits until two of the last three windows are above the alarm level, which costs a few seconds but stops a single noisy moment from waking anyone. The alarm level itself was set on three other children, before this child was tested.</p>
+      <p>The detector is the exact 9.7 KB file from our study, with every number kept as an 8-bit whole number. This page does the arithmetic itself, step by step, instead of loading a machine-learning library. To be sure it does it right, it compares every answer with the one the official TensorFlow Lite engine gave on the same window.</p>
+    </div>
+    <aside class="hood">
+      <details class="work">
+        <summary><span class="ic">01</span><span class="t">The model on this page<span>EEGNet · 2 channels · int8 · chb01 fold</span></span><span class="pm">+</span></summary>
+        <div class="in">
+          <dl>
+            <dt>file</dt><dd>eegnet-recnorm-temporal2-val3-median-int8/lopo/chb01/model_int8.tflite</dd>
+            <dt>size</dt><dd>9.7 KB · 1,473 weights</dd>
+            <dt>trained on</dt><dd id="d-train">chb08 10 13 14 15 16 18 20 23 24</dd>
+            <dt>alarm level set on</dt><dd id="d-val">chb03 05 06</dd>
+            <dt>never saw</dt><dd>chb01 (and chb21, the same child)</dd>
+            <dt>alarm level</dt><dd>0.445</dd>
+            <dt>alarm rule</dt><dd>2 of the last 3 windows</dd>
+            <dt>input</dt><dd>T7-P7, T8-P8 · 0.5–40 Hz · 128 Hz · 4 s windows · scaled by this recording's median and spread</dd>
+          </dl>
+          <p>Layers, in the order they run: a temporal filter bank (8 filters, half a second long), a filter across the two electrodes, ELU, average over 4 samples, a second temporal filter, a 1×1 mix, ELU, average over 8, one output.</p>
+          <div class="file"><span>assets/js/demo.js</span><a class="gh" href="https://github.com/iship-itb14/light-epilepsy-detection/blob/main/assets/js/demo.js">View on GitHub ↗</a></div>
+          <div class="file"><span>code/site/make_demo_data.py</span><a class="gh" href="https://github.com/iship-itb14/light-epilepsy-detection/blob/main/code/site/make_demo_data.py">View on GitHub ↗</a></div>
+        </div>
+      </details>
+      <details class="work">
+        <summary><span class="ic">02</span><span class="t">How this child did overall<span>chb01 · 40.6 hours · 7 seizures</span></span><span class="pm">+</span></summary>
+        <div class="in">
+          <table class="nums">
+            <thead><tr><th></th><th>seizure hour</th><th>quiet hour</th><th>all of chb01</th></tr></thead>
+            <tbody>
+              <tr><td>recording</td><td>chb01_03</td><td>chb01_01</td><td>40.6 h</td></tr>
+              <tr><td>seizures caught</td><td>1 / 1</td><td>–</td><td>7 / 7</td></tr>
+              <tr><td>false alarms</td><td>0</td><td>2</td><td>83</td></tr>
+              <tr><td>false alarms / h</td><td>0</td><td>2</td><td>2.0</td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top:var(--s2)">Across all 14 children, the two-channel int8 detector caught 82 of 128 seizures. See the Research page for the children it misses.</p>
+          <div class="file"><span>results/chbmit/eegnet-recnorm-temporal2-val3-median-int8/lopo/chb01/metrics.json</span></div>
+        </div>
+      </details>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 03 LIMITS ============ -->
+<section class="dp-sec" id="limits" aria-labelledby="d3-h">
+  <div class="wrap">
+    <p class="kick"><b>03</b> Read this before you are impressed</p>
+    <h2 id="d3-h">What this demo does not show</h2>
+    <ol class="limits">
+      <li><b>We chose a child it does well on.</b><span>chb01 is one of the children the detector does well on, and this seizure is clear. For three children in our study it caught nothing at all.</span></li>
+      <li><b>The quiet hour is a typical one, not the worst.</b><span>It has two false alarms, close to this child's average of about two an hour over 40 hours. Some of this child's hours had ten or more.</span></li>
+      <li><b>The scaling looks ahead.</b><span>The signal is scaled using the whole hour, including the part not yet played. A real wearable would have to work it out as it goes.</span></li>
+      <li><b>Hospital signal, not a headband.</b><span>These two channels come from a full hospital cap on a resting child, which is cleaner than a device worn while moving.</span></li>
+      <li><b>Not a medical device.</b><span>Nothing here has been clinically tested. Please do not rely on it for anyone's care.</span></li>
+    </ol>
+    <div class="dp-links">
+      <a class="row" href="research.html"><span>The full study<small>all 14 children, and what the numbers mean</small></span><span class="arr">→</span></a>
+      <a class="row" href="https://physionet.org/content/chbmit/1.0.0/"><span>The recording<small>CHB-MIT Scalp EEG Database, PhysioNet</small></span><span class="arr">↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <canvas id="ridges" aria-hidden="true"></canvas>
+  <div class="foot">
+    <div class="wrap">
+      <div class="a">Listening for Seizures. A Neural Networks course project, University of Colorado Boulder. Code and data on <a href="https://github.com/iship-itb14/light-epilepsy-detection">GitHub</a>.</div>
+      <div class="b">
+        <ol>
+          <li>Shoeb, A. (2009). Application of machine learning to epileptic seizure onset detection and treatment. PhD thesis, MIT.</li>
+          <li>Goldberger, A. et al. (2000). PhysioBank, PhysioToolkit, and PhysioNet. Circulation 101(23). <a href="https://physionet.org/content/chbmit/1.0.0/">CHB-MIT Scalp EEG Database</a>.</li>
+          <li>Lawhern, V. J. et al. (2018). EEGNet: a compact convolutional neural network for EEG-based brain–computer interfaces. Journal of Neural Engineering 15, 056013. <a href="https://doi.org/10.1088/1741-2552/aace8c">doi</a>.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/data/demo-data.js"></script>
+<script src="assets/js/demo.js"></script>
+<script src="assets/js/footer.js"></script>
+</body>
+</html>
