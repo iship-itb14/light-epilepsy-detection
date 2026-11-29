@@ -195,9 +195,13 @@ None right now.
 
 ## 5. Working rules
 
-- Every code edit and debugging step is shown to Sejal and approved before it is applied.
+- Every change is made on its own branch and opened as a pull request; only the maintainer of `main` merges it.
+- Every code change and debugging step is reviewed by a second team member before it is merged.
 - Never debug a teammate's code without their permission.
-- No AI tool is credited as a contributor or co-author anywhere, including commit messages.
+- Every design or method decision is logged in this file, with its reason, before results are reported.
+- Every reported number comes from a committed script and the saved splits, so anyone can rerun it.
+- Test patients are never used to choose settings or thresholds.
+- AI tools assisted with drafting, proofreading and checking analyses; every change was reviewed, run and approved by the team.
 
 ## 6. Change log
 
