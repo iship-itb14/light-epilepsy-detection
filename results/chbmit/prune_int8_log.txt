@@ -1,0 +1,722 @@
+/opt/anaconda3/lib/python3.13/site-packages/google/api_core/_python_package_support.py:206: FutureWarning: Package google.api_core depends on grpcio, currently installed at version 1.75.1. grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). Support for non-PQC environments is deprecated. In April 2027, Google Cloud Python packages will raise their minimum requirements (including google-api-core, grpcio, and grpcio-status) to enforce grpcio >= 1.83.0. For more details on Google Cloud's post-quantum security migration, visit: https://cloud.google.com/security/resources/post-quantum-cryptography
+  warnings.warn(
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1795950199.853955  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950199.853967  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+I0000 00:00:1795950199.860564  144384 mlir_graph_optimization_pass.cc:437] MLIR V1 optimization pass is not enabled
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795950201.106746  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950201.106753  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1795950232.873206  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950232.873819  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795950234.281353  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950234.281360  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795950267.160456  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950267.161038  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795950268.544327  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950268.544333  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795950307.144057  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950307.144067  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795950308.369691  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950308.369697  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795950349.605273  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950349.605829  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795950350.986421  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950350.986429  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+WARNING:tensorflow:5 out of the last 5 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x16cbbefc0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 5 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x16cbbefc0> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+W0000 00:00:1795950386.508976  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950386.509538  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795950387.852326  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950387.852333  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+WARNING:tensorflow:6 out of the last 6 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x16cb6e520> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x16cb6e520> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+W0000 00:00:1795950426.671401  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950426.672012  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795950427.865486  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950427.865494  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795950461.485170  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950461.485795  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795950462.804799  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950462.804806  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795950502.962561  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950502.963268  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795950504.296547  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950504.296555  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795950546.477009  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950546.477024  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795950547.489384  144384 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795950547.489393  144384 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+/opt/anaconda3/lib/python3.13/site-packages/google/api_core/_python_package_support.py:206: FutureWarning: Package google.api_core depends on grpcio, currently installed at version 1.75.1. grpcio < 1.83.0 does not support Post-Quantum Cryptography (PQC). Support for non-PQC environments is deprecated. In April 2027, Google Cloud Python packages will raise their minimum requirements (including google-api-core, grpcio, and grpcio-status) to enforce grpcio >= 1.83.0. For more details on Google Cloud's post-quantum security migration, visit: https://cloud.google.com/security/resources/post-quantum-cryptography
+  warnings.warn(
+/opt/anaconda3/lib/python3.13/site-packages/pandas/core/computation/expressions.py:22: UserWarning: Pandas requires version '2.10.2' or newer of 'numexpr' (version '2.10.1' currently installed).
+  from pandas.core.computation.check import NUMEXPR_INSTALLED
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+W0000 00:00:1795951938.315578  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795951938.315600  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+I0000 00:00:1795951938.322265  166627 mlir_graph_optimization_pass.cc:437] MLIR V1 optimization pass is not enabled
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795951939.578931  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795951939.578941  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1795951984.464475  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795951984.464841  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795951985.845110  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795951985.845118  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952030.923884  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952030.923895  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952031.910026  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952031.910036  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952072.159933  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952072.159943  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952073.207250  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952073.207258  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952106.327556  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952106.327566  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952107.456817  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952107.456825  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+WARNING:tensorflow:5 out of the last 5 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x15516aa20> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:5 out of the last 5 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x15516aa20> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+W0000 00:00:1795952134.164137  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952134.164149  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952135.338379  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952135.338386  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+WARNING:tensorflow:6 out of the last 6 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x16a472840> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+WARNING:tensorflow:6 out of the last 6 calls to <function TensorFlowTrainer.make_predict_function.<locals>.one_step_on_data_distributed at 0x16a472840> triggered tf.function retracing. Tracing is expensive and the excessive number of tracings could be due to (1) creating @tf.function repeatedly in a loop, (2) passing tensors with different shapes, (3) passing Python objects instead of tensors. For (1), please define your @tf.function outside of the loop. For (2), @tf.function has reduce_retracing=True option that can avoid unnecessary retracing. For (3), please refer to https://www.tensorflow.org/guide/function#controlling_retracing and https://www.tensorflow.org/api_docs/python/tf/function for  more details.
+W0000 00:00:1795952167.068365  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952167.068376  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952168.368582  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952168.368590  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952199.192672  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952199.192686  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952200.627982  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952200.627990  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952238.777713  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952238.778368  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952240.213810  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952240.213818  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952279.261083  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952279.261095  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952280.473539  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952280.473545  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952314.346115  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952314.346125  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952315.420011  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952315.420017  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952356.661360  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952356.661368  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952357.719451  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952357.719458  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952393.135488  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952393.135498  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952394.196140  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952394.196147  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952433.354106  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952433.354115  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952434.408204  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952434.408212  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952478.362579  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952478.362588  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952479.416149  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952479.416157  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952519.480249  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952519.480768  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952520.699665  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952520.699672  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952567.469583  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952567.470210  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952568.898288  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952568.898296  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952607.204101  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952607.204571  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952608.445381  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952608.445387  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952640.189156  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952640.189921  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952641.541787  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952641.541797  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952670.541024  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952670.541645  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952672.046176  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952672.046183  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952704.210137  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952704.210652  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952705.669849  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952705.669856  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952736.456306  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952736.456321  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952737.733329  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952737.733336  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952775.691178  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952775.691792  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952776.930844  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952776.930852  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952818.106594  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952818.106607  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952819.342207  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952819.342214  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952852.832149  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952852.832754  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952854.167129  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952854.167136  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952894.238820  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952894.239445  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952895.518356  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952895.518363  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952930.366138  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952930.366655  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952931.610944  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952931.610951  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795952971.265493  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952971.266064  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795952972.512881  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795952972.512891  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953014.864962  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953014.864975  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953015.949418  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953015.949425  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953058.396712  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953058.397100  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953059.905759  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953059.905768  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953107.829808  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953107.830468  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953109.019371  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953109.019378  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953147.258985  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953147.258996  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953148.306255  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953148.306263  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953182.658321  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953182.658907  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953183.984779  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953183.984786  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953212.276218  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953212.276844  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953214.005483  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953214.005490  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953249.920370  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953249.921026  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953251.848846  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953251.848855  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953285.838698  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953285.838713  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953287.449446  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953287.449453  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953329.769262  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953329.769861  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953331.522065  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953331.522073  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953376.422325  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953376.422975  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953378.238816  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953378.238822  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953415.847652  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953415.848091  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953417.573568  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953417.573579  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953462.935259  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953462.935690  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953464.997614  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953464.997622  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953504.432120  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953504.432714  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953506.193161  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953506.193172  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953549.246019  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953549.246030  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953550.717983  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953550.717991  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953597.033691  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953597.034345  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953598.724775  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953598.724783  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953645.668804  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953645.669440  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953647.291757  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953647.291764  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953696.373296  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953696.373310  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953697.962954  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953697.962962  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953740.828817  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953740.829420  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953742.490971  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953742.490979  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953781.667627  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953781.668042  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953783.574160  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953783.574169  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953817.768919  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953817.769951  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953819.893397  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953819.893406  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953857.672442  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953857.672948  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953859.845573  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953859.845581  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953896.342730  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953896.343704  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953898.081169  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953898.081177  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953940.828366  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953940.829031  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953942.677587  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953942.677594  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795953988.471846  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953988.472274  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795953990.768802  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795953990.768812  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954028.122725  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954028.123340  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954029.824508  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954029.824516  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954074.445422  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954074.445435  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954076.043906  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954076.043915  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954115.619982  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954115.619995  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954117.542847  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954117.542854  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954162.069705  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954162.069717  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954163.598058  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954163.598066  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954210.051917  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954210.051926  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954211.463563  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954211.463574  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954258.453005  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954258.453018  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954260.078845  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954260.078853  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954310.055613  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954310.056259  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954311.575841  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954311.575848  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954354.098044  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954354.098055  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954355.573138  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954355.573145  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954391.458327  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954391.458336  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954393.007336  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954393.007346  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954423.153979  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954423.153991  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954424.680301  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954424.680308  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954459.105941  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954459.105952  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954460.736514  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954460.736524  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954494.616619  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954494.616631  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954496.280606  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954496.280613  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954538.001190  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954538.001203  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954539.747361  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954539.747368  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954584.429726  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954584.429737  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954586.033447  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954586.033457  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954623.319562  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954623.320155  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954624.946402  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954624.946409  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954669.014447  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954669.015057  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954670.679585  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954670.679593  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954709.919161  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954709.919173  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954711.445812  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954711.445819  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954752.336973  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954752.336988  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954753.857057  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954753.857065  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954797.443109  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954797.443124  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954798.901370  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954798.901377  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954845.734336  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954845.734975  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954847.365603  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954847.365615  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954895.442482  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954895.443137  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954897.075728  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954897.075738  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954942.383265  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954942.383859  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954944.049700  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954944.049709  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+W0000 00:00:1795954979.301872  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954979.302368  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+/opt/anaconda3/lib/python3.13/site-packages/tensorflow/lite/python/convert.py:863: UserWarning: Statistics for quantized inputs were expected, but not specified; continuing anyway.
+  warnings.warn(
+W0000 00:00:1795954981.113475  166627 tf_tfl_flatbuffer_helpers.cc:364] Ignored output_format.
+W0000 00:00:1795954981.113483  166627 tf_tfl_flatbuffer_helpers.cc:367] Ignored drop_control_dependency.
+fully_quantize: 0, inference_type: 6, input_inference_type: INT8, output_inference_type: INT8
+eegnet-recnorm-temporal2-val3-median-prune50: 14 folds
+results/chbmit/eegnet-recnorm-temporal2-val3-median-prune50-int8/lopo/chb01 already has results; skipping
+results/chbmit/eegnet-recnorm-temporal2-val3-median-prune50-int8/lopo/chb03 already has results; skipping
+results/chbmit/eegnet-recnorm-temporal2-val3-median-prune50-int8/lopo/chb05 already has results; skipping
+results/chbmit/eegnet-recnorm-temporal2-val3-median-prune50-int8/lopo/chb06 already has results; skipping
+results/chbmit/eegnet-recnorm-temporal2-val3-median-prune50-int8/lopo/chb08 already has results; skipping
+results/chbmit/eegnet-recnorm-temporal2-val3-median-prune50-int8/lopo/chb10 already has results; skipping
+results/chbmit/eegnet-recnorm-temporal2-val3-median-prune50-int8/lopo/chb13 already has results; skipping
+results/chbmit/eegnet-recnorm-temporal2-val3-median-prune50-int8/lopo/chb14 already has results; skipping
+results/chbmit/eegnet-recnorm-temporal2-val3-median-prune50-int8/lopo/chb15 already has results; skipping
+  chb16: 11 KB -> 10 KB, seizures 0/10 -> 0/10, sens 0.000 -> 0.000, FA/h 8.32 -> 8.00, mean |p diff| 0.0840, float TFLite gap 1.2e-07  (0.8 min)
+  CPU time per window, 1 thread: Keras 0.285 ms, float32 TFLite 0.049 ms, int8 TFLite 0.094 ms
+  chb18: 11 KB -> 10 KB, seizures 6/6 -> 6/6, sens 0.725 -> 0.700, FA/h 3.73 -> 3.62, mean |p diff| 0.0296, float TFLite gap 1.2e-07  (0.8 min)
+  chb20: 11 KB -> 10 KB, seizures 7/8 -> 7/8, sens 0.316 -> 0.316, FA/h 0.54 -> 0.54, mean |p diff| 0.0609, float TFLite gap 8.9e-08  (0.7 min)
+  chb23: 11 KB -> 10 KB, seizures 7/7 -> 7/7, sens 0.898 -> 0.898, FA/h 3.05 -> 2.90, mean |p diff| 0.0714, float TFLite gap 1.2e-07  (0.6 min)
+  chb24: 11 KB -> 10 KB, seizures 16/16 -> 15/16, sens 0.598 -> 0.583, FA/h 1.27 -> 1.17, mean |p diff| 0.0196, float TFLite gap 1.2e-07  (0.5 min)
+eegnet-recnorm-temporal2-val3-median-prune70: 14 folds
+  chb01: 11 KB -> 10 KB, seizures 7/7 -> 7/7, sens 0.839 -> 0.830, FA/h 1.48 -> 1.50, mean |p diff| 0.0435, float TFLite gap 1.2e-07  (0.5 min)
+  CPU time per window, 1 thread: Keras 0.291 ms, float32 TFLite 0.049 ms, int8 TFLite 0.094 ms
+  chb03: 11 KB -> 10 KB, seizures 7/7 -> 7/7, sens 0.913 -> 0.932, FA/h 6.61 -> 6.71, mean |p diff| 0.0362, float TFLite gap 1.2e-07  (0.5 min)
+  chb05: 11 KB -> 10 KB, seizures 5/5 -> 5/5, sens 0.771 -> 0.771, FA/h 1.36 -> 1.36, mean |p diff| 0.0269, float TFLite gap 1.5e-07  (0.7 min)
+  chb06: 11 KB -> 10 KB, seizures 0/10 -> 0/10, sens 0.000 -> 0.000, FA/h 0.97 -> 0.82, mean |p diff| 0.0692, float TFLite gap 1.0e-07  (0.7 min)
+  chb08: 11 KB -> 10 KB, seizures 5/5 -> 5/5, sens 0.359 -> 0.346, FA/h 6.50 -> 7.05, mean |p diff| 0.0517, float TFLite gap 1.2e-07  (0.6 min)
+  chb10: 11 KB -> 10 KB, seizures 5/7 -> 5/7, sens 0.474 -> 0.474, FA/h 1.80 -> 1.78, mean |p diff| 0.0157, float TFLite gap 1.5e-07  (0.7 min)
+  chb13: 11 KB -> 10 KB, seizures 0/12 -> 0/12, sens 0.000 -> 0.000, FA/h 0.00 -> 0.00, mean |p diff| 0.0136, float TFLite gap 1.2e-07  (0.6 min)
+  chb14: 11 KB -> 10 KB, seizures 0/8 -> 0/8, sens 0.000 -> 0.000, FA/h 0.00 -> 0.00, mean |p diff| 0.0221, float TFLite gap 1.5e-07  (0.7 min)
+  chb15: 11 KB -> 10 KB, seizures 16/20 -> 16/20, sens 0.218 -> 0.174, FA/h 1.65 -> 1.62, mean |p diff| 0.0043, float TFLite gap 1.8e-07  (0.7 min)
+  chb16: 11 KB -> 10 KB, seizures 0/10 -> 0/10, sens 0.000 -> 0.000, FA/h 8.05 -> 8.00, mean |p diff| 0.0995, float TFLite gap 1.2e-07  (0.7 min)
+  chb18: 11 KB -> 10 KB, seizures 6/6 -> 6/6, sens 0.475 -> 0.450, FA/h 4.38 -> 4.32, mean |p diff| 0.0075, float TFLite gap 8.9e-08  (0.8 min)
+  chb20: 11 KB -> 10 KB, seizures 8/8 -> 8/8, sens 0.408 -> 0.368, FA/h 0.72 -> 0.54, mean |p diff| 0.0992, float TFLite gap 1.5e-07  (0.7 min)
+  chb23: 11 KB -> 10 KB, seizures 7/7 -> 7/7, sens 0.907 -> 0.898, FA/h 3.46 -> 3.39, mean |p diff| 0.2673, float TFLite gap 1.2e-07  (0.5 min)
+  chb24: 11 KB -> 10 KB, seizures 16/16 -> 16/16, sens 0.591 -> 0.591, FA/h 1.22 -> 1.22, mean |p diff| 0.0252, float TFLite gap 1.2e-07  (0.5 min)
+eegnet-recnorm-temporal2-val3-median-prune80: 14 folds
+  chb01: 11 KB -> 10 KB, seizures 4/7 -> 4/7, sens 0.446 -> 0.464, FA/h 0.49 -> 0.49, mean |p diff| 0.0622, float TFLite gap 1.2e-07  (0.6 min)
+  CPU time per window, 1 thread: Keras 0.278 ms, float32 TFLite 0.049 ms, int8 TFLite 0.094 ms
+  chb03: 11 KB -> 10 KB, seizures 7/7 -> 7/7, sens 0.932 -> 0.932, FA/h 7.21 -> 7.92, mean |p diff| 0.0388, float TFLite gap 1.2e-07  (0.5 min)
+  chb05: 11 KB -> 10 KB, seizures 5/5 -> 5/5, sens 0.757 -> 0.757, FA/h 0.72 -> 0.62, mean |p diff| 0.0385, float TFLite gap 1.2e-07  (0.7 min)
+  chb06: 11 KB -> 10 KB, seizures 0/10 -> 0/10, sens 0.000 -> 0.000, FA/h 1.50 -> 1.56, mean |p diff| 0.0894, float TFLite gap 1.2e-07  (0.7 min)
+  chb08: 11 KB -> 10 KB, seizures 5/5 -> 5/5, sens 0.385 -> 0.377, FA/h 7.95 -> 7.75, mean |p diff| 0.0138, float TFLite gap 1.2e-07  (0.6 min)
+  chb10: 11 KB -> 10 KB, seizures 5/7 -> 5/7, sens 0.605 -> 0.605, FA/h 0.98 -> 1.24, mean |p diff| 0.0117, float TFLite gap 1.2e-07  (0.7 min)
+  chb13: 11 KB -> 10 KB, seizures 0/12 -> 0/12, sens 0.000 -> 0.000, FA/h 0.00 -> 0.00, mean |p diff| 0.0141, float TFLite gap 1.2e-07  (0.6 min)
+  chb14: 11 KB -> 10 KB, seizures 0/8 -> 0/8, sens 0.000 -> 0.000, FA/h 0.00 -> 0.00, mean |p diff| 0.0179, float TFLite gap 1.5e-07  (0.7 min)
+  chb15: 11 KB -> 10 KB, seizures 19/20 -> 19/20, sens 0.553 -> 0.555, FA/h 2.60 -> 2.60, mean |p diff| 0.0154, float TFLite gap 1.2e-07  (0.7 min)
+  chb16: 11 KB -> 10 KB, seizures 0/10 -> 0/10, sens 0.000 -> 0.000, FA/h 4.79 -> 5.58, mean |p diff| 0.0811, float TFLite gap 1.8e-07  (0.7 min)
+  chb18: 11 KB -> 10 KB, seizures 5/6 -> 5/6, sens 0.287 -> 0.287, FA/h 3.79 -> 3.99, mean |p diff| 0.0131, float TFLite gap 1.3e-07  (0.8 min)
+  chb20: 11 KB -> 10 KB, seizures 8/8 -> 7/8, sens 0.355 -> 0.276, FA/h 0.54 -> 0.47, mean |p diff| 0.0888, float TFLite gap 1.6e-07  (0.7 min)
+  chb23: 11 KB -> 10 KB, seizures 1/7 -> 0/7, sens 0.019 -> 0.000, FA/h 2.18 -> 0.00, mean |p diff| 0.0079, float TFLite gap 1.2e-07  (0.6 min)
+  chb24: 11 KB -> 10 KB, seizures 16/16 -> 16/16, sens 0.583 -> 0.583, FA/h 0.94 -> 0.94, mean |p diff| 0.0728, float TFLite gap 1.3e-07  (0.5 min)
+cnn-reg-recnorm-aug-temporal2-val3-median-prune50: 14 folds
+  chb01: 1279 KB -> 350 KB, seizures 7/7 -> 7/7, sens 0.830 -> 0.812, FA/h 0.39 -> 0.37, mean |p diff| 0.0037, float TFLite gap 7.5e-08  (0.6 min)
+  CPU time per window, 1 thread: Keras 0.920 ms, float32 TFLite 0.350 ms, int8 TFLite 0.092 ms
+  chb03: 1279 KB -> 350 KB, seizures 7/7 -> 7/7, sens 0.903 -> 0.864, FA/h 1.08 -> 0.68, mean |p diff| 0.0045, float TFLite gap 1.5e-07  (0.6 min)
+  chb05: 1279 KB -> 350 KB, seizures 5/5 -> 5/5, sens 0.686 -> 0.679, FA/h 1.00 -> 0.74, mean |p diff| 0.0055, float TFLite gap 1.8e-07  (0.7 min)
+  chb06: 1279 KB -> 350 KB, seizures 0/10 -> 0/10, sens 0.000 -> 0.000, FA/h 2.04 -> 1.98, mean |p diff| 0.0044, float TFLite gap 6.0e-08  (0.8 min)
+  chb08: 1279 KB -> 350 KB, seizures 5/5 -> 5/5, sens 0.407 -> 0.420, FA/h 9.60 -> 10.50, mean |p diff| 0.0066, float TFLite gap 1.2e-07  (0.7 min)
+  chb10: 1279 KB -> 350 KB, seizures 7/7 -> 7/7, sens 0.921 -> 0.921, FA/h 0.38 -> 0.58, mean |p diff| 0.0081, float TFLite gap 1.2e-07  (0.8 min)
+  chb13: 1279 KB -> 350 KB, seizures 1/12 -> 1/12, sens 0.116 -> 0.116, FA/h 0.39 -> 0.33, mean |p diff| 0.0057, float TFLite gap 1.8e-07  (0.7 min)
+  chb14: 1279 KB -> 350 KB, seizures 0/8 -> 0/8, sens 0.000 -> 0.000, FA/h 0.77 -> 0.85, mean |p diff| 0.0069, float TFLite gap 7.5e-08  (0.8 min)
+  chb15: 1279 KB -> 350 KB, seizures 20/20 -> 20/20, sens 0.814 -> 0.798, FA/h 2.27 -> 2.20, mean |p diff| 0.0052, float TFLite gap 1.2e-07  (0.8 min)
+  chb16: 1279 KB -> 350 KB, seizures 0/10 -> 0/10, sens 0.000 -> 0.000, FA/h 13.05 -> 13.47, mean |p diff| 0.0071, float TFLite gap 1.8e-07  (0.8 min)
+  chb18: 1279 KB -> 350 KB, seizures 6/6 -> 6/6, sens 0.800 -> 0.800, FA/h 0.81 -> 0.84, mean |p diff| 0.0021, float TFLite gap 5.6e-08  (0.9 min)
+  chb20: 1279 KB -> 350 KB, seizures 4/8 -> 4/8, sens 0.158 -> 0.145, FA/h 0.40 -> 0.33, mean |p diff| 0.0036, float TFLite gap 1.2e-07  (0.7 min)
+  chb23: 1279 KB -> 350 KB, seizures 6/7 -> 6/7, sens 0.454 -> 0.454, FA/h 1.02 -> 1.43, mean |p diff| 0.0081, float TFLite gap 1.2e-07  (0.7 min)
+  chb24: 1279 KB -> 350 KB, seizures 15/16 -> 15/16, sens 0.598 -> 0.598, FA/h 2.21 -> 2.30, mean |p diff| 0.0059, float TFLite gap 8.9e-08  (0.6 min)
+cnn-reg-recnorm-aug-temporal2-val3-median-prune70: 14 folds
+  chb01: 1279 KB -> 350 KB, seizures 7/7 -> 7/7, sens 0.839 -> 0.830, FA/h 0.54 -> 0.47, mean |p diff| 0.0043, float TFLite gap 6.0e-08  (0.7 min)
+  CPU time per window, 1 thread: Keras 0.658 ms, float32 TFLite 0.356 ms, int8 TFLite 0.092 ms
+  chb03: 1279 KB -> 350 KB, seizures 7/7 -> 7/7, sens 0.845 -> 0.845, FA/h 1.05 -> 0.76, mean |p diff| 0.0050, float TFLite gap 1.2e-07  (0.6 min)
+  chb05: 1279 KB -> 350 KB, seizures 5/5 -> 5/5, sens 0.800 -> 0.786, FA/h 1.59 -> 1.36, mean |p diff| 0.0045, float TFLite gap 1.5e-07  (0.7 min)
+  chb06: 1279 KB -> 350 KB, seizures 1/10 -> 0/10, sens 0.050 -> 0.000, FA/h 2.10 -> 2.05, mean |p diff| 0.0042, float TFLite gap 5.2e-08  (0.8 min)
+  chb08: 1279 KB -> 350 KB, seizures 5/5 -> 5/5, sens 0.385 -> 0.394, FA/h 7.60 -> 8.50, mean |p diff| 0.0042, float TFLite gap 1.8e-07  (0.7 min)
+  chb10: 1279 KB -> 350 KB, seizures 7/7 -> 7/7, sens 0.921 -> 0.921, FA/h 0.28 -> 0.34, mean |p diff| 0.0098, float TFLite gap 1.0e-07  (0.8 min)
+  chb13: 1279 KB -> 350 KB, seizures 1/12 -> 1/12, sens 0.116 -> 0.116, FA/h 0.33 -> 0.33, mean |p diff| 0.0046, float TFLite gap 1.5e-07  (0.7 min)
+  chb14: 1279 KB -> 350 KB, seizures 0/8 -> 0/8, sens 0.000 -> 0.000, FA/h 0.85 -> 0.73, mean |p diff| 0.0049, float TFLite gap 8.9e-08  (0.8 min)
+  chb15: 1279 KB -> 350 KB, seizures 20/20 -> 20/20, sens 0.808 -> 0.806, FA/h 1.72 -> 1.75, mean |p diff| 0.0034, float TFLite gap 1.5e-07  (0.8 min)
+  chb16: 1279 KB -> 350 KB, seizures 0/10 -> 0/10, sens 0.000 -> 0.000, FA/h 9.79 -> 9.53, mean |p diff| 0.0087, float TFLite gap 1.2e-07  (0.8 min)
+  chb18: 1279 KB -> 350 KB, seizures 6/6 -> 6/6, sens 0.838 -> 0.838, FA/h 0.95 -> 0.90, mean |p diff| 0.0029, float TFLite gap 5.2e-08  (0.9 min)
+  chb20: 1279 KB -> 350 KB, seizures 4/8 -> 4/8, sens 0.211 -> 0.211, FA/h 0.58 -> 0.51, mean |p diff| 0.0021, float TFLite gap 8.9e-08  (0.7 min)
+  chb23: 1279 KB -> 350 KB, seizures 7/7 -> 7/7, sens 0.769 -> 0.750, FA/h 0.79 -> 0.83, mean |p diff| 0.0054, float TFLite gap 1.5e-07  (0.6 min)
+  chb24: 1279 KB -> 350 KB, seizures 16/16 -> 16/16, sens 0.614 -> 0.614, FA/h 1.97 -> 2.16, mean |p diff| 0.0054, float TFLite gap 6.0e-08  (0.5 min)
+cnn-reg-recnorm-aug-temporal2-val3-median-prune80: 14 folds
+  chb01: 1279 KB -> 350 KB, seizures 7/7 -> 7/7, sens 0.777 -> 0.830, FA/h 0.47 -> 0.67, mean |p diff| 0.0036, float TFLite gap 6.0e-08  (0.6 min)
+  CPU time per window, 1 thread: Keras 0.652 ms, float32 TFLite 0.349 ms, int8 TFLite 0.092 ms
+  chb03: 1279 KB -> 350 KB, seizures 7/7 -> 7/7, sens 0.816 -> 0.806, FA/h 0.68 -> 0.63, mean |p diff| 0.0058, float TFLite gap 1.2e-07  (0.6 min)
+  chb05: 1279 KB -> 350 KB, seizures 5/5 -> 5/5, sens 0.836 -> 0.836, FA/h 1.92 -> 2.05, mean |p diff| 0.0050, float TFLite gap 8.9e-08  (0.7 min)
+  chb06: 1279 KB -> 350 KB, seizures 0/10 -> 0/10, sens 0.000 -> 0.000, FA/h 1.71 -> 1.60, mean |p diff| 0.0044, float TFLite gap 8.9e-08  (0.8 min)
+  chb08: 1279 KB -> 350 KB, seizures 5/5 -> 5/5, sens 0.368 -> 0.407, FA/h 7.25 -> 8.95, mean |p diff| 0.0050, float TFLite gap 1.2e-07  (0.6 min)
+  chb10: 1279 KB -> 350 KB, seizures 7/7 -> 7/7, sens 0.921 -> 0.921, FA/h 0.56 -> 0.46, mean |p diff| 0.0061, float TFLite gap 8.9e-08  (0.8 min)
+  chb13: 1279 KB -> 350 KB, seizures 1/12 -> 1/12, sens 0.116 -> 0.116, FA/h 0.39 -> 0.27, mean |p diff| 0.0039, float TFLite gap 1.2e-07  (0.7 min)
+  chb14: 1279 KB -> 350 KB, seizures 0/8 -> 0/8, sens 0.000 -> 0.000, FA/h 0.65 -> 0.65, mean |p diff| 0.0035, float TFLite gap 7.5e-08  (0.7 min)
+  chb15: 1279 KB -> 350 KB, seizures 20/20 -> 20/20, sens 0.685 -> 0.681, FA/h 1.57 -> 1.60, mean |p diff| 0.0035, float TFLite gap 1.2e-07  (0.7 min)
+  chb16: 1279 KB -> 350 KB, seizures 0/10 -> 0/10, sens 0.000 -> 0.000, FA/h 8.89 -> 9.47, mean |p diff| 0.0057, float TFLite gap 1.2e-07  (0.8 min)
+  chb18: 1279 KB -> 350 KB, seizures 6/6 -> 6/6, sens 0.850 -> 0.850, FA/h 2.86 -> 2.83, mean |p diff| 0.0019, float TFLite gap 7.5e-08  (0.8 min)
+  chb20: 1279 KB -> 350 KB, seizures 4/8 -> 4/8, sens 0.224 -> 0.197, FA/h 0.47 -> 0.33, mean |p diff| 0.0020, float TFLite gap 1.5e-07  (0.8 min)
+  chb23: 1279 KB -> 350 KB, seizures 7/7 -> 7/7, sens 0.917 -> 0.907, FA/h 2.15 -> 2.45, mean |p diff| 0.0066, float TFLite gap 1.2e-07  (0.6 min)
+  chb24: 1279 KB -> 350 KB, seizures 15/16 -> 15/16, sens 0.598 -> 0.598, FA/h 2.25 -> 2.25, mean |p diff| 0.0048, float TFLite gap 1.0e-07  (0.6 min)
+saved results/chbmit/int8_timing.csv
+
+float -> int8 (int8 threshold re-picked on validation)
+eegnet-recnorm-temporal2-val3-median-prune50 14 folds | seizures 70 -> 70 of 128 (at float threshold 65) | median sens 0.49 -> 0.49 | median FA/h 1.24 -> 1.20 | 11 KB -> 10 KB
+eegnet-recnorm-temporal2-val3-median-prune70 14 folds | seizures 82 -> 82 of 128 (at float threshold 75) | median sens 0.44 -> 0.41 | median FA/h 1.56 -> 1.56 | 11 KB -> 10 KB
+eegnet-recnorm-temporal2-val3-median-prune80 14 folds | seizures 75 -> 73 of 128 (at float threshold 79) | median sens 0.37 -> 0.33 | median FA/h 1.24 -> 1.09 | 11 KB -> 10 KB
+cnn-reg-recnorm-aug-temporal2-val3-median-prune50 14 folds | seizures 83 -> 83 of 128 (at float threshold 83) | median sens 0.53 -> 0.53 | median FA/h 1.01 -> 0.84 | 1278 KB -> 350 KB
+cnn-reg-recnorm-aug-temporal2-val3-median-prune70 14 folds | seizures 86 -> 85 of 128 (at float threshold 86) | median sens 0.69 -> 0.68 | median FA/h 1.00 -> 0.86 | 1278 KB -> 350 KB
+cnn-reg-recnorm-aug-temporal2-val3-median-prune80 14 folds | seizures 84 -> 84 of 128 (at float threshold 85) | median sens 0.64 -> 0.64 | median FA/h 1.64 -> 1.60 | 1278 KB -> 350 KB

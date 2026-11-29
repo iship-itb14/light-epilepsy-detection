@@ -287,14 +287,15 @@
 </section>
 
 
-<!-- ============ 05 PRUNING (PENDING) ============ -->
-<section class="dp-sec pending-res" id="pruning" aria-labelledby="r5-h">
+<!-- ============ 05 PRUNING ============ -->
+<section class="dp-sec" id="pruning" aria-labelledby="r5-h">
   <div class="wrap">
-    <p class="kick"><b>05</b> Fewer weights · pruning <span class="plan-note">Results due 29 Nov 2026</span></p>
-    <h2 id="r5-h">Pruning: running now</h2>
+    <p class="kick"><b>05</b> Fewer weights · pruning</p>
+    <h2 id="r5-h">Four in five weights switched off, the same seizures caught</h2>
     <div class="story">
-      <p>Pruning switches off the weights that matter least, then lets the model relearn for a while with them gone. We are pruning the two-channel models to 50, 70 and 80% zeros and testing each on the same unseen children.</p>
-      <p class="moss">This section will show how many seizures each pruned model catches, how many weights are left, and how small it gets when stored compressed.</p>
+      <p>Pruning switches off the weights that matter least, then lets the model relearn for a while with them gone. We pruned both two-channel models to 50, 70 and 80% zeros and tested each on the same unseen children.</p>
+      <p>The baseline network did not notice. With four out of five weights gone it still caught 84 of 128 seizures, against 85, and its compressed file shrank from 1,175 to 356 KB. Pruned and then stored as 8-bit numbers, it compresses to 114 KB, a tenth of the original, and still catches 84.</p>
+      <p>EEGNet has only about 1,500 weights to begin with. Its totals jump around, mostly because of one child whose threshold is fragile, and at 80% it starts to miss seizures. It also has little to gain: its compressed file only goes from 7 to 4 KB. Zeros still have to be stored and multiplied by an ordinary model, so pruning makes the file smaller only once it is compressed, and no faster.</p>
     </div>
     <aside class="hood">
       <details class="work">
@@ -302,15 +303,29 @@
         <div class="in">
           <dl>
             <dt>start</dt><dd>each saved leave-one-out model</dd>
-            <dt>pruned</dt><dd>convolution and dense kernels only</dd>
+            <dt>pruned</dt><dd>convolution and dense kernels only, each layer to the target</dd>
+            <dt>schedule</dt><dd>rises over 5 epochs (cubic), then held</dd>
             <dt>fine-tune</dt><dd>learning rate 1e-4, up to 15 epochs, same validation rule</dd>
-            <dt>reported</dt><dd>seizures caught, non-zero weights, gzipped size</dd>
           </dl>
+          <table class="nums">
+            <thead><tr><th>2 channels</th><th>EEGNet</th><th>CNN</th></tr></thead>
+            <tbody>
+              <tr><td>caught, 0 / 50 / 70 / 80%</td><td>80 / 70 / 82 / 75</td><td>85 / 83 / 86 / 84</td></tr>
+              <tr><td>non-zero weights at 80%</td><td>1,473 → 422</td><td>325,825 → 67,419</td></tr>
+              <tr><td>gzipped, 0 → 80%</td><td>7.2 → 3.7 KB</td><td>1,175 → 356 KB</td></tr>
+              <tr><td>80% + int8, gzipped</td><td>3.4 KB</td><td>114 KB</td></tr>
+              <tr><td>FA / h median, 80%</td><td>1.24</td><td>1.64</td></tr>
+            </tbody>
+          </table>
+          <p class="moss small">EEGNet's swing is mostly chb15 (17 → 3 / 16 / 19 caught): its validation children give a fragile threshold. Without chb15, EEGNet catches 63 unpruned and 67 / 66 / 56 pruned.</p>
           <div class="file"><span>code/10_prune_chbmit.py</span><a class="gh" href="https://github.com/iship-itb14/light-epilepsy-detection/blob/main/code/10_prune_chbmit.py">View on GitHub ↗</a></div>
         </div>
       </details>
     </aside>
-    <div class="fig left slot" role="img" aria-label="Placeholder for pruning results"><span>Pruning results: seizures caught and size at 50, 70 and 80% pruned. Filled in once the runs finish.</span></div>
+    <figure class="fig left" aria-label="Seizures caught of 128 at 0, 50, 70 and 80% pruned, two-channel models: CNN 85, 83, 86, 84; EEGNet 80, 70, 82, 75">
+      <svg viewBox="0 0 760 340" id="prune" class="wide" role="img"></svg>
+      <figcaption class="cap"><span class="l"><span><b></b>Baseline CNN</span><span><b class="m"></b>EEGNet</span></span><span>Seizures caught of 128, two-channel models. The scale starts at zero.</span></figcaption>
+    </figure>
   </div>
 </section>
 

@@ -5,3 +5,9 @@ eegnet-recnorm-temporal2-val3-median,2,1473,0.2961,0.0486,0.0935
 cnn-reg-recnorm-aug-val3-median,18,328385,0.72,0.3832,0.1088
 cnn-reg-recnorm-aug-temporal4-val3-median,4,326145,0.7526,0.3518,0.0928
 cnn-reg-recnorm-aug-temporal2-val3-median,2,325825,0.6806,0.3492,0.0914
+eegnet-recnorm-temporal2-val3-median-prune50,2,1473,0.2854,0.0487,0.0937
+eegnet-recnorm-temporal2-val3-median-prune70,2,1473,0.2909,0.0487,0.0941
+eegnet-recnorm-temporal2-val3-median-prune80,2,1473,0.2777,0.0487,0.0937
+cnn-reg-recnorm-aug-temporal2-val3-median-prune50,2,325825,0.9205,0.3496,0.0916
+cnn-reg-recnorm-aug-temporal2-val3-median-prune70,2,325825,0.6581,0.3556,0.0917
+cnn-reg-recnorm-aug-temporal2-val3-median-prune80,2,325825,0.6516,0.3495,0.0918

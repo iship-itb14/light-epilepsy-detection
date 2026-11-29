@@ -286,6 +286,29 @@ Results go to `results/siena/`. **Our numbers to compare against** (median over 
 
 ---
 
+## 6f. Optional: pruning the 2-channel models
+
+Fine-tunes the 28 saved 2-channel models from section 6c to 50, 70 and 80% zero weights, then makes them int8 (`decision.md` 3.29). It needs the 2-channel runs from 6c. It took us about 10.6 hours for the 84 fine-tunes and about 1 hour for int8. Use `caffeinate -i` on a Mac so it does not sleep. If it stops, run the same command again: `--skip-existing` keeps every finished fold and redoes the one that was cut off.
+
+```bash
+caffeinate -i python3 code/10_prune_chbmit.py --skip-existing 2>&1 | tee results/chbmit/prune_log.txt
+caffeinate -i python3 code/09_quantize_chbmit.py --runs $(for r in eegnet-recnorm-temporal2-val3-median cnn-reg-recnorm-aug-temporal2-val3-median; do for s in 50 70 80; do echo $r-prune$s; done; done) 2>&1 | tee results/chbmit/prune_int8_log.txt
+python3 code/06_summarise_chbmit.py
+```
+
+For a 15-minute check first, add `--folds chb01 --sparsity 0.8` to the first command. Results go to `results/chbmit/<run>-prune50|70|80/lopo/<patient>/` and `<run>-prune<NN>-int8/`. The TensorFlow Model Optimization toolkit is not needed (it does not support Keras 3); the script does the pruning itself.
+
+**Our numbers to compare against** (seizures caught of 128; gzipped float32 TFLite):
+
+| Pruned | EEGNet | CNN (`cnn-reg`) |
+|---|---|---|
+| 0% | 80; 7.2 KB | 85; 1,175 KB |
+| 50% | 70; 5.2 KB | 83; 706 KB |
+| 70% | 82; 4.2 KB | 86; 478 KB |
+| 80% | 75; 3.7 KB | 84; 356 KB |
+
+Section 13.4 of `RESEARCH_NOTES.md` explains what they mean, including why EEGNet's totals swing (mostly chb15).
+
 ## 7. Known problems and fixes
 
 | Problem | Cause | What to do |

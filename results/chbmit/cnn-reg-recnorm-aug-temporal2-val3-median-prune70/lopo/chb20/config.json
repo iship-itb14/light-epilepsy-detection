@@ -1,0 +1,56 @@
+{
+  "model": "cnn-reg",
+  "split": "lopo",
+  "fold": 11,
+  "epochs": 15,
+  "patience": 5,
+  "batch_size": 256,
+  "neg_per_pos": 4,
+  "pos_weight": 2.0,
+  "max_fa": 1.0,
+  "norm": "recording",
+  "augment": true,
+  "channels": "temporal2",
+  "val_patients": 3,
+  "fa_rule": "median",
+  "skip_existing": true,
+  "seed": 0,
+  "channel_names": [
+    "T7-P7",
+    "T8-P8"
+  ],
+  "train": [
+    "chb03",
+    "chb05",
+    "chb06",
+    "chb08",
+    "chb10",
+    "chb13",
+    "chb14",
+    "chb15",
+    "chb16",
+    "chb18"
+  ],
+  "val": [
+    "chb23",
+    "chb24",
+    "chb01"
+  ],
+  "test": [
+    "chb20"
+  ],
+  "runs": [
+    "eegnet-recnorm-temporal2-val3-median",
+    "cnn-reg-recnorm-aug-temporal2-val3-median"
+  ],
+  "sparsity": [
+    0.5,
+    0.7,
+    0.8
+  ],
+  "folds": null,
+  "ramp": 5,
+  "lr": 0.0001,
+  "source": "results/chbmit/cnn-reg-recnorm-aug-temporal2-val3-median/lopo/chb20",
+  "target_sparsity": 0.7
+}

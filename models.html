@@ -118,7 +118,7 @@
           <tbody>
             <tr><td>Fewer channels</td><td class="l">Retrain on 4 or 2 channels near the ears instead of 18</td><td class="l">electrodes, data and battery</td><td class="l">80–88 of 128 seizures caught at every count; the model itself barely shrinks</td></tr>
             <tr><td>8-bit numbers</td><td class="l">Store weights and calculations as 8-bit integers instead of 32-bit floats, without retraining</td><td class="l">about 4× smaller weights</td><td class="l">CNN file 3.7× smaller; 2-channel EEGNet 9.7 KB; every version within 3 seizures of the original</td></tr>
-            <tr><td>Pruning</td><td class="l">Set the 50–80% smallest weights to zero and fine-tune</td><td class="l">smaller compressed file</td><td class="l">Running now; results on the <a href="research.html#pruning">Research page</a></td></tr>
+            <tr><td>Pruning</td><td class="l">Set the 50–80% smallest weights to zero and fine-tune</td><td class="l">smaller compressed file</td><td class="l">2-channel CNN: 84 of 128 caught at 80% zeros (85 before), gzipped file 1,175 → 356 KB; EEGNet loses some at 80%. Details on the <a href="research.html#pruning">Research page</a></td></tr>
           </tbody>
         </table>
         <p>Full numbers are on the <a href="results.html#efficiency">Results page</a> and the <a href="research.html">Research page</a>.</p>

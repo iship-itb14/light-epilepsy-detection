@@ -1,6 +1,6 @@
 /* Research page: figures and the "Show the working" switch.
    Every number below is copied from results/chbmit/summary.csv, results/leakage/summary.csv
-   and the int8 runs (RESEARCH_NOTES.md sections 13.3–13.6). */
+   the int8 runs and the pruned runs (RESEARCH_NOTES.md sections 13.3–13.6). */
 const NS="http://www.w3.org/2000/svg";
 function el(tag,attrs,parent,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;if(parent)parent.appendChild(e);return e}
 const BONE="#E7E3D6",MOSS="#8E9B8A",LINE="rgba(142,155,138,.28)";
@@ -61,6 +61,22 @@ const PT=[["chb01",7,7,7],["chb03",7,7,7],["chb05",5,5,5],["chb06",10,0,0],["chb
     v.forEach((u,i)=>{el("circle",{cx:xs[i],cy:y(u),r:4,fill:c},s);
       el("text",{x:xs[i],y:y(u)+(k?22:-12),class:"sv-c","text-anchor":"middle",fill:c},s,u)});
     el("text",{x:R+24,y:y(v[2])+(k?14:-2),class:"sv-t",fill:c},s,n);
+  });
+})();
+
+/* ---- 05 pruning: seizures caught at 0, 50, 70, 80% zero weights (2 channels) ---- */
+(function(){
+  const s=document.getElementById("prune");
+  if(!s)return;
+  const L=60,R=560,T=20,B=280,xs=[L,L+(R-L)/3,L+2*(R-L)/3,R],y=v=>B-v/128*(B-T);
+  [0,32,64,96,128].forEach(v=>{el("line",{x1:L-12,x2:R+12,y1:y(v),y2:y(v),stroke:LINE},s);el("text",{x:L-20,y:y(v)+4,class:"sv-c","text-anchor":"end"},s,v)});
+  ["unpruned","50% zeros","70% zeros","80% zeros"].forEach((t,i)=>el("text",{x:xs[i],y:B+32,class:"sv-s","text-anchor":"middle"},s,t));
+  const S=[["Baseline CNN",[85,83,86,84],BONE],["EEGNet",[80,70,82,75],MOSS]];
+  S.forEach(([n,v,c],k)=>{
+    el("path",{d:v.map((u,i)=>(i?"L":"M")+xs[i]+" "+y(u)).join(" "),stroke:c,fill:"none","stroke-width":1.5},s);
+    v.forEach((u,i)=>{el("circle",{cx:xs[i],cy:y(u),r:4,fill:c},s);
+      el("text",{x:xs[i],y:y(u)+(k?22:-12),class:"sv-c","text-anchor":"middle",fill:c},s,u)});
+    el("text",{x:R+24,y:y(v[3])+(k?14:-2),class:"sv-t",fill:c},s,n);
   });
 })();
 
