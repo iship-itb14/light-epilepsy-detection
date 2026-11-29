@@ -83,7 +83,7 @@ This is a short, honest review of the sources we actually read and checked. It i
 | Dataset | Who | Size (from the source) | Our use |
 |---|---|---|---|
 | **CHB-MIT Scalp EEG** [Guttag 2010; Shoeb 2009] | Children and young people at Boston Children's Hospital | 23 cases from 22 subjects, 256 Hz, 198 seizures in the collection | Main dataset |
-| **Siena Scalp EEG** [Detti 2020; Detti et al. 2020] | Adults, ages 20–71 | 14 patients, 512 Hz, 47 seizures in about 128 hours | Outside test only (completed) |
+| **Siena Scalp EEG** [Detti 2020; Detti et al. 2020] | Adults, ages 20–71 | 14 patients, 512 Hz, 47 seizures in about 128 hours (46 seizures and about 140 hours evaluated) | Outside test only (completed) |
 | **TUH EEG Seizure Corpus** [Shah et al. 2018] | Hospital patients | Very large; SzCORE reports v2.0.0 as 675 subjects and 1,476 hours [Dan et al. 2024] | Not used (registration, mixed setups) |
 | **Bonn** [Andrzejak et al. 2001] | Five sets, A–E | "Five sets (denoted A–E) each containing 100 single-channel EEG segments of 23.6-sec duration" | Leakage demo, cut into UCI-style chunks (section 13.5) |
 
@@ -449,7 +449,7 @@ Not every change was a fix. Some plans changed as we learned more:
 
 We listed these before we had results, so we could not be accused of explaining them away afterwards. Notes added after the results are marked *(after results)*.
 
-1. **Children only.** CHB-MIT is a paediatric dataset from one hospital. Results may not hold for adults. The completed Siena external validation demonstrates reduced sensitivity and increased false alarms on an independent adult cohort.
+1. **Children only.** CHB-MIT is a paediatric dataset from one hospital. Results may not hold for adults. On adults from Siena, without retraining, seizures were caught about as often but false alarms were nearly three times higher.
 2. **Few seizures per patient.** Validation patients chb05 and chb23 have about 12 seizures between them, so validation sensitivity moves in big steps and the "best epoch" partly depends on luck. LOPO averages this out but does not remove it.
 3. **Saturated scores.** On synthetic data the CNN gave many windows a score of exactly 1.0, and then no threshold can separate them. If the chosen threshold shows as 1.000 on real data, we will search thresholds on the model's raw output before the sigmoid. *(After results: this happened in the first CNN run, threshold 0.9994. With per-recording scaling and regularisation the thresholds came down to about 0.35–0.6, so we did not need the change.)*
 4. **Batch-norm statistics.** The CNN learns its batch-norm averages from 1:4 balanced batches, but real data is 1:236. The validation threshold mostly corrects for this, but the scores are not true probabilities.
@@ -797,24 +797,22 @@ hospital without retraining?
 
 ### Results
 
-Median performance across the 14 models:
+Both datasets scored the same way, with the same code (`seizure.scoring.score`). On CHB-MIT each of the 14 models is tested on its own held-out child. On Siena every model sees all 46 seizures, so each Siena number is the median over the 14 models.
 
-| Metric | CHB-MIT | Siena |
+| 2-channel EEGNet | CHB-MIT | Siena |
 |---|---:|---:|
-| Accuracy | 99.18% | 95.23% |
-| Window sensitivity | 52.29% | 41.58% |
-| Specificity | 99.32% | 95.55% |
-| Precision | 17.89% | 4.85% |
-| F1 score | 0.1914 | 0.0859 |
-| Event sensitivity | 96.88% | 69.57% |
-| False alarms/hour | 1.43 | 6.78 |
+| Seizures caught, all added up | 80 / 128 (62.5%) | 32 / 46 (69.6%) |
+| Share caught, median patient | 0.97 | 1.00 |
+| False alarms / h, all added up | 2.31 | 6.78 |
+| False alarms / h, median patient | 1.43 | 1.86 |
+| Window sensitivity, all added up | 0.46 | 0.42 |
+| Precision (alarm windows that were seizures) | 0.14 | 0.05 |
 
-Event sensitivity decreased by 27.31 percentage points,
-while false alarms per hour increased approximately 4.7 times.
+Seizures are caught about as often as in the children. False alarms are nearly three times higher when all hours are added up (about 1.3 times higher for the median patient), and precision falls from about 1 in 7 to 1 in 20.
 
-The comparison is descriptive: CHB-MIT evaluates different
-held-out patients across folds, whereas every Siena evaluation
-uses the same external cohort.
+Spread across models: 11 of the 14 catch 31–38 of the 46 seizures (67–83%). Three do worse: the chb14 and chb15 models catch 20 and 17, and the chb13 model only 3 (0.4 false alarms per hour).
+
+*Correction (review, 29 November 2026).* The first draft compared the median over CHB-MIT children (event sensitivity 0.97, 1.43 false alarms per hour) with the median over models of the pooled Siena result (0.70, 6.78). Those are different summaries, so the "27-point drop" in event sensitivity was not a real drop. The table above uses the same summary on both sides.
 
 ### Timestamp robustness analysis
 
@@ -847,15 +845,16 @@ requiring timestamp alignment are excluded.
   and are not independent experimental replications.
 - The evaluated EEG duration differs from the approximately
   128 hours reported in the original dataset description.
+- Only the 2-channel EEGNet was tested, not the baseline CNN or the int8 models.
 - Results do not establish clinical readiness.
 
 ### Conclusion
 
-The two-channel EEGNet models retain partial seizure detection
-capability on an independent adult EEG dataset. However,
-reduced sensitivity, low precision and increased false alarms
-highlight the challenges of cross-dataset generalization.
-Further investigation is required before clinical deployment.
+The two-channel EEGNet models, trained only on children, still catch most seizures in adults from another hospital without retraining. They raise far more false alarms there, so they would need fewer false alarms before anyone could wear one. Results do not establish clinical readiness.
+
+### Who did what
+
+Run by Swejal Gabhane (preparation, annotation audit, evaluation, figures). Reviewed by Sejal Hukare, who corrected the CHB-MIT comparison and the website and notes text, and added decision 3.36 and the REPLICATE step.
 
 ### Supporting files
 

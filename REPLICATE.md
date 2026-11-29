@@ -273,6 +273,17 @@ Results go to `results/chbmit/<run>-int8/lopo/<patient>/`, and CPU times to `res
 
 Section 13.4 of `RESEARCH_NOTES.md` explains what they mean.
 
+## 6e. Optional: the Siena outside test (adults)
+
+Runs the 14 two-channel EEGNet models from section 6c, unchanged, on the Siena Scalp EEG Database (`decision.md` 3.36). Nothing is retrained. The test is a notebook, `code/notebooks/Siena_External_Validation.ipynb`, written for Google Colab:
+
+- It downloads about 20 GB of Siena recordings from PhysioNet (no login needed), so it needs that much free disk.
+- It works in `/content`, Colab's working folder. To run it elsewhere, change `/content` to a folder of your own in the cells that use it.
+- Its first cell clones the `swejal-siena-validation` branch. Change it to clone `main` once that branch is merged.
+- It needs the saved models in `results/chbmit/eegnet-recnorm-temporal2-val3-median/lopo/`, which are in the repository.
+
+Results go to `results/siena/`. **Our numbers to compare against** (median over the 14 models): 32 of 46 seizures caught, 6.78 false alarms per hour over all recordings; the chb13 model catches only 3. Leaving out PN05-3 and PN14-3, whose times were fixed: 68% caught, 7.1 false alarms per hour. The Siena section of `RESEARCH_NOTES.md` explains what they mean.
+
 ---
 
 ## 7. Known problems and fixes
