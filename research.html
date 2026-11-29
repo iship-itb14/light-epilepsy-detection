@@ -33,7 +33,7 @@
   <div class="wrap">
     <p class="kick">Research · The full study</p>
     <h1>What we found, and how far to trust it</h1>
-    <p class="lead">Four questions, each tested on children the model had never seen: can a tiny network find seizures, how much does a careless split flatter a result, can a wearable get by with two electrodes, and can the model shrink to fit one.</p>
+    <p class="lead">Our research investigates lightweight seizure detection, data leakage, channel reduction, model compression, and generalization to an independent adult EEG dataset.</p>
     <div class="lens">
       <p>Each section is written for anyone. The settings, files and exact numbers behind it sit in a panel beside it.</p>
       <label class="switch"><input type="checkbox" id="lens"><span class="track"></span><span>Show the working everywhere</span></label>
@@ -221,6 +221,307 @@
   </div>
 </section>
 
+
+<!-- ============ 04B SIENA EXTERNAL VALIDATION ============ -->
+<section class="dp-sec" id="siena" aria-labelledby="siena-h">
+  <div class="wrap">
+
+    <p class="kick">
+      <b>04B</b> External validation · Siena EEG
+    </p>
+
+    <h2 id="siena-h">
+      Can a model trained on children detect seizures in adults?
+    </h2>
+
+    <div class="story">
+      <p>
+        A detector that works on one dataset may not perform equally
+        well in another hospital. To investigate this, we tested all
+        14 pretrained two-channel EEGNet models on the independent
+        Siena Scalp EEG Database, without retraining or adjusting
+        their original CHB-MIT validation thresholds.
+      </p>
+
+      <p>
+        The external evaluation included 14 adult patients,
+        40 EEG recordings, 46 annotated seizure events and
+        approximately 140.21 hours of EEG data. The recordings
+        were harmonized into the same two bipolar temporal
+        channels used by the lightweight EEGNet models.
+      </p>
+
+      <p>
+        Across the 14 models, median event sensitivity was 69.57%,
+        while median window sensitivity was 41.58%.
+        Although accuracy remained high at 95.23%, the median
+        false alarm rate increased to 6.78 per hour.
+      </p>
+
+      <p>
+        These findings demonstrate partial cross-dataset
+        generalization, but also highlight the challenges of
+        transferring seizure detectors between different
+        patient populations and acquisition environments.
+      </p>
+    </div>
+
+    <aside class="hood">
+      <details class="work">
+
+        <summary>
+          <span class="ic">04B</span>
+          <span class="t">
+            External validation methodology
+            <span>14 pretrained models · independent adult EEG</span>
+          </span>
+          <span class="pm">+</span>
+        </summary>
+
+        <div class="in">
+
+          <dl>
+            <dt>dataset</dt>
+            <dd>Siena Scalp EEG Database</dd>
+
+            <dt>patients</dt>
+            <dd>14 adults</dd>
+
+            <dt>recordings</dt>
+            <dd>40 of 41 available recordings</dd>
+
+            <dt>seizures</dt>
+            <dd>46 annotated events</dd>
+
+            <dt>duration</dt>
+            <dd>140.21 hours</dd>
+
+            <dt>channels</dt>
+            <dd>T7-P7 and T8-P8</dd>
+
+            <dt>sampling</dt>
+            <dd>512 Hz resampled to 128 Hz</dd>
+
+            <dt>filter</dt>
+            <dd>0.5–40 Hz Butterworth band-pass</dd>
+
+            <dt>windows</dt>
+            <dd>4 seconds, non-overlapping</dd>
+
+            <dt>normalization</dt>
+            <dd>Recording-level median and MAD</dd>
+
+            <dt>threshold</dt>
+            <dd>Original CHB-MIT validation threshold per fold</dd>
+
+            <dt>alarm rule</dt>
+            <dd>Two of three consecutive windows</dd>
+
+            <dt>retraining</dt>
+            <dd>None</dd>
+          </dl>
+
+          <table class="nums">
+            <thead>
+              <tr>
+                <th>Median metric</th>
+                <th>CHB-MIT</th>
+                <th>Siena</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Accuracy</td>
+                <td>99.18%</td>
+                <td>95.23%</td>
+              </tr>
+              <tr>
+                <td>Window sensitivity</td>
+                <td>52.29%</td>
+                <td>41.58%</td>
+              </tr>
+              <tr>
+                <td>Specificity</td>
+                <td>99.32%</td>
+                <td>95.55%</td>
+              </tr>
+              <tr>
+                <td>Precision</td>
+                <td>17.89%</td>
+                <td>4.85%</td>
+              </tr>
+              <tr>
+                <td>F1 score</td>
+                <td>0.1914</td>
+                <td>0.0859</td>
+              </tr>
+              <tr>
+                <td>Event sensitivity</td>
+                <td>96.88%</td>
+                <td>69.57%</td>
+              </tr>
+              <tr>
+                <td>False alarms / hour</td>
+                <td>1.43</td>
+                <td>6.78</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <p class="moss small">
+            CHB-MIT metrics are medians across different held-out
+            patients, whereas Siena metrics are medians across
+            14 models evaluated on the same external cohort.
+            The comparison is descriptive rather than a
+            controlled estimate of the dataset effect.
+          </p>
+
+          <div class="file">
+            <span>External dataset</span>
+            <a class="gh"
+               href="https://physionet.org/content/siena-scalp-eeg/1.0.0/">
+              PhysioNet ↗
+            </a>
+          </div>
+
+          <div class="file">
+            <span>results/siena/siena_full_results.csv</span>
+            <a class="gh"
+               href="results/siena/siena_full_results.csv">
+              View results ↗
+            </a>
+          </div>
+
+          <div class="file">
+            <span>results/siena/siena_patient_results.csv</span>
+            <a class="gh"
+               href="results/siena/siena_patient_results.csv">
+              Patient-level results ↗
+            </a>
+          </div>
+
+        </div>
+      </details>
+    </aside>
+
+    <figure class="fig left">
+      <img src="assets/img/siena/cross_dataset_performance.png"
+           alt="Median EEGNet performance on CHB-MIT and Siena"
+           style="width:100%;height:auto;" loading="lazy">
+      <figcaption class="cap">
+        <span>
+          Cross-dataset performance comparison using
+          all 14 pretrained EEGNet models.
+        </span>
+      </figcaption>
+    </figure>
+
+    <figure class="fig left">
+      <img src="assets/img/siena/false_alarm_comparison.png"
+           alt="False alarms per hour on CHB-MIT and Siena"
+           style="width:100%;height:auto;" loading="lazy">
+      <figcaption class="cap">
+        <span>
+          False alarms increased from 1.43 to 6.78 per hour.
+        </span>
+      </figcaption>
+    </figure>
+
+    <figure class="fig left">
+      <img src="assets/img/siena/siena_event_sensitivity_by_model.png"
+           alt="Event sensitivity across 14 pretrained EEGNet models"
+           style="width:100%;height:auto;" loading="lazy">
+      <figcaption class="cap">
+        <span>
+          Event sensitivity varies across the pretrained models.
+        </span>
+      </figcaption>
+    </figure>
+
+    <figure class="fig left">
+      <img src="assets/img/siena/siena_detection_tradeoff.png"
+           alt="Seizure sensitivity versus false alarm rate"
+           style="width:100%;height:auto;" loading="lazy">
+      <figcaption class="cap">
+        <span>
+          The trade-off between seizure detection and false alarms.
+        </span>
+      </figcaption>
+    </figure>
+
+    <figure class="fig left">
+      <img src="assets/img/siena/siena_patient_event_sensitivity.png"
+           alt="Median event sensitivity for individual Siena patients"
+           style="width:100%;height:auto;" loading="lazy">
+      <figcaption class="cap">
+        <span>
+          Patient-level results reveal variation in generalization.
+        </span>
+      </figcaption>
+    </figure>
+
+    <div class="story">
+
+      <h3>Robustness to timestamp corrections</h3>
+
+      <p>
+        Excluding two recordings with timestamp discrepancies
+        changed median event sensitivity from 69.57% to 68.18%,
+        while false alarms per hour increased from 6.78 to 7.14.
+        The main findings remained similar under this exclusion.
+      </p>
+
+    </div>
+
+    <figure class="fig left">
+      <img src="assets/img/siena/siena_timestamp_robustness.png"
+           alt="Performance with and without timestamp-corrected recordings"
+           style="width:100%;height:auto;" loading="lazy">
+      <figcaption class="cap">
+        <span>
+          Sensitivity analysis excluding two corrected recordings.
+        </span>
+      </figcaption>
+    </figure>
+
+    <div class="story">
+
+      <h3>Limitations and implications</h3>
+
+      <p>
+        One recording, PN00-3.edf, was excluded because its
+        annotated seizure interval extended beyond the recording
+        duration. Two other recordings required timestamp
+        alignment based on EDF header information.
+      </p>
+
+      <p>
+        Bipolar reconstruction assumes compatible electrode
+        references, which were not independently confirmed.
+        Zero-phase filtering and whole-recording normalization
+        are offline operations and do not establish real-time
+        wearable performance.
+      </p>
+
+      <p>
+        The 14 pretrained models share overlapping training
+        populations and therefore do not represent independent
+        experimental replications.
+      </p>
+
+      <p>
+        External validation provides evidence of partial
+        generalization, but low precision and elevated false
+        alarms indicate that further research is necessary
+        before considering clinical deployment.
+      </p>
+
+    </div>
+
+  </div>
+</section>
+
+
 <!-- ============ 05 PRUNING (PENDING) ============ -->
 <section class="dp-sec pending-res" id="pruning" aria-labelledby="r5-h">
   <div class="wrap">
@@ -257,7 +558,7 @@
       <p>We wrote our list of weak spots before the results came in, so we could not explain them away afterwards. These are the ones that matter most for reading this page.</p>
     </div>
     <ol class="limits">
-      <li><b>Children from one hospital.</b><span>All recordings come from one children's hospital in Boston. We have not yet tested adults or other equipment. A test on adult recordings from a hospital in Siena, Italy, without retraining, is planned next.</span></li>
+      <li><b>Cross-dataset generalization remains limited.</b><span>The primary CHB-MIT experiments use paediatric recordings from Boston. External validation on adult Siena recordings has now been completed without retraining. Reduced sensitivity and increased false alarms highlight the limitations of transferring these models across datasets.</span></li>
       <li><b>One training run per setting.</b><span>Each result comes from a single random seed. Differences of a few seizures may be chance.</span></li>
       <li><b>Three children are never caught.</b><span>chb06, chb14 and chb16 have no seizures caught by any model, at any channel count.</span></li>
       <li><b>Scaling looks ahead.</b><span>Each recording is scaled using its whole hour, including the future. A wearable would need a running estimate.</span></li>
